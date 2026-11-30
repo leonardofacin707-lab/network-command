@@ -37,6 +37,11 @@ test('cada tipo de pergunta tem um conteúdo coerente', () => {
       assert.ok(q.alternativas.length >= 3, q.id);
       assert.equal(new Set(q.alternativas).size, q.alternativas.length, `${q.id}: alternativas repetidas`);
       assert.ok(Number.isInteger(q.correta) && q.correta >= 0 && q.correta < q.alternativas.length, q.id);
+      // cada alternativa errada explica por que não serve (mostrado quando o jogador a marca)
+      assert.ok(Array.isArray(q.porqueNao) && q.porqueNao.length === q.alternativas.length, `${q.id}: porqueNao`);
+      q.porqueNao.forEach((t, i) => i === q.correta
+        ? assert.equal(t, null, `${q.id}: a correta não tem porqueNao`)
+        : assert.ok(typeof t === 'string' && t.length >= 20 && t.length <= 220, `${q.id}: porqueNao[${i}]`));
     } else if (q.tipo === 'ligar') {
       assert.ok(q.pares.length >= 2, q.id);
       assert.equal(new Set(q.pares.map(p => p.direita)).size, q.pares.length, `${q.id}: lados direitos repetidos`);

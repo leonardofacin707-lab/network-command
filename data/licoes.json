@@ -1,0 +1,325 @@
+{
+  "primeira-rede": {
+    "modulo": 9,
+    "problema": "Sem endereço IP, os computadores não têm como se identificar na camada de rede, mesmo ligados ao mesmo switch.",
+    "solucao": "Com endereços diferentes na mesma sub-rede e a mesma máscara, cada PC entende que os outros são vizinhos e os encontra direto pelo ARP, sem gateway.",
+    "comando": "ipconfig mostra o endereço e a máscara de cada PC; ping testa a comunicação."
+  },
+  "wifi-senha-errada": {
+    "modulo": 3,
+    "problema": "A senha do Wi-Fi no Notebook2 era diferente da do AP1 (maiúsculas e minúsculas contam), então a autenticação WPA2 falhava e ele nem entrava na rede.",
+    "solucao": "Com a mesma senha dos dois lados, o notebook completa a autenticação, se associa ao AP e passa a fazer parte da LAN.",
+    "comando": "netsh wlan show interfaces mostra o estado da conexão e o motivo da desconexão."
+  },
+  "wifi-ssid-oculto": {
+    "modulo": 3,
+    "problema": "O SSID digitado no Notebook1 não era exatamente o do AP1. Com o SSID oculto, a rede não aparece na lista para escolher, então o erro de digitação passa despercebido.",
+    "solucao": "Com o nome idêntico, o notebook encontra a rede e se conecta. Esconder o SSID não protege a rede: o que protege é o WPA2/WPA3 com senha forte.",
+    "comando": "netsh wlan show networks lista as redes visíveis; redes ocultas não aparecem."
+  },
+  "wifi-leitor-antigo": {
+    "modulo": 3,
+    "problema": "O AP transmitia só em 5 GHz e o adaptador do leitor antigo só funciona em 2,4 GHz, então ele nem enxergava a rede.",
+    "solucao": "Transmitindo nas duas faixas, o Caixa continua em 5 GHz e o leitor usa 2,4 GHz, que alcança mais longe e é a faixa dos aparelhos antigos.",
+    "comando": "netsh wlan show interfaces mostra a banda que o adaptador suporta; netsh wlan show networks mostra o que ele enxerga."
+  },
+  "wifi-rede-aberta": {
+    "modulo": 3,
+    "problema": "A rede estava aberta: qualquer pessoa no alcance do sinal entrava, e o tráfego ia pelo ar sem criptografia.",
+    "solucao": "O WPA2 ou WPA3 exige a senha para entrar e criptografa o tráfego. A senha longa e difícil de adivinhar protege contra tentativas de descobrir a chave.",
+    "comando": "netsh wlan show networks mostra o tipo de autenticação de cada rede."
+  },
+  "dois-switches": {
+    "modulo": 7,
+    "problema": "Os endereços estavam certos, mas o SW2 não estava ligado ao SW1. Um switch só entrega quadros para o que está ligado a ele.",
+    "solucao": "Com o cabo entre os switches, os quadros (inclusive o broadcast do ARP) chegam ao outro switch e os três PCs ficam no mesmo domínio de camada 2.",
+    "comando": "ping com falha e arp -a vazio indicam que o ARP não encontrou o vizinho: confira a ligação física."
+  },
+  "cabo-esquecido": {
+    "modulo": 6,
+    "problema": "O PC3 estava sem cabo. Com a camada física faltando, nenhuma configuração de IP adianta.",
+    "solucao": "Ligado ao switch, o PC3 passa a receber e enviar quadros e os endereços que já estavam certos começam a funcionar.",
+    "comando": "Comece de baixo para cima: confira o cabo antes de olhar endereços. ipconfig mostra \"mídia desconectada\" quando não há link."
+  },
+  "ip-duplicado": {
+    "modulo": 13,
+    "problema": "Dois computadores usavam o mesmo IP. As respostas do ARP vinham ora de um, ora do outro, e o tráfego ia para o computador errado.",
+    "solucao": "Com cada computador com um endereço único, o ARP associa cada IP a um único MAC e a comunicação fica estável.",
+    "comando": "arp -a mostra qual MAC está associado a cada IP; se ele muda de uma hora para outra, suspeite de IP duplicado."
+  },
+  "mascara-errada": {
+    "modulo": 9,
+    "problema": "Com máscaras diferentes, um computador achava que o outro estava na mesma rede e o outro não. Quem achava que era outra rede tentava mandar para o gateway e a resposta não voltava.",
+    "solucao": "Com a mesma máscara, os dois calculam a mesma sub-rede, se enxergam como vizinhos e respondem direto um ao outro.",
+    "comando": "ipconfig nos dois lados; calcule a rede de cada um (endereço E máscara) e compare."
+  },
+  "gateway-errado": {
+    "modulo": 12,
+    "problema": "O gateway configurado no PC1 não era o endereço do roteador na rede dele. Para sair da rede, o PC mandava os pacotes para um endereço que não roteia.",
+    "solucao": "Com o gateway apontando para a interface do roteador na própria rede, o PC entrega ao roteador tudo o que é de fora, e ele encaminha para a filial.",
+    "comando": "ipconfig mostra o gateway; ping no gateway e tracert mostram onde o caminho para."
+  },
+  "interface-sem-ip": {
+    "modulo": 12,
+    "problema": "A interface do roteador do lado do PC2 não tinha endereço. O gateway do PC2 apontava para um endereço que ninguém tinha.",
+    "solucao": "Com o IP na interface, o roteador passa a ter uma rede conectada naquele lado e responde como gateway do PC2.",
+    "comando": "ping no gateway a partir do PC2 falha; no roteador, show ip interface brief mostra a interface sem endereço."
+  },
+  "duas-redes-um-roteador": {
+    "modulo": 12,
+    "problema": "Nada estava configurado: sem endereços nem gateways, as duas redes não tinham como se falar.",
+    "solucao": "Cada lado do roteador virou uma sub-rede, a interface de cada lado virou o gateway daquela rede e o roteador encaminha entre as duas redes conectadas a ele.",
+    "comando": "ipconfig nos PCs e ping no gateway de cada lado antes de testar a outra rede."
+  },
+  "rota-so-de-ida": {
+    "modulo": 14,
+    "problema": "O R2 não tinha rota para a rede da matriz. O pacote chegava ao PC2, mas a resposta morria no R2.",
+    "solucao": "Comunicação precisa de caminho nos dois sentidos. Com a rota de volta no R2, a resposta encontra o caminho até o R1 e o PC1.",
+    "comando": "tracert mostra até onde o pacote vai; show ip route no roteador mostra as redes que ele conhece."
+  },
+  "rota-padrao": {
+    "modulo": 14,
+    "problema": "O R1 só conhecia as redes ligadas a ele e não sabia para onde mandar o tráfego da Internet.",
+    "solucao": "A rota padrão (0.0.0.0/0) corresponde a qualquer destino e só é usada quando nenhuma rota mais específica serve. Assim tudo o que não é local vai para o provedor.",
+    "comando": "show ip route mostra a rota padrão como \"Gateway of last resort\"."
+  },
+  "rotas-estaticas": {
+    "modulo": 14,
+    "problema": "Cada roteador só conhecia as redes ligadas diretamente a ele; a rede do outro lado era desconhecida.",
+    "solucao": "As rotas estáticas ensinam a cada roteador o próximo salto para a rede remota, nos dois sentidos, então ida e volta funcionam.",
+    "comando": "show ip route no console de cada roteador; tracert mostra o caminho salto a salto."
+  },
+  "dhcp-sem-servidor": {
+    "modulo": 11,
+    "problema": "Os PCs pediam endereço por DHCP, mas ninguém respondia: o roteador não tinha pool configurado.",
+    "solucao": "Com o pool, o roteador responde ao DHCPDISCOVER e entrega endereço, máscara e gateway a cada PC.",
+    "comando": "ipconfig mostra o PC sem endereço (ou com 169.254.x.x no Windows real); ipconfig /renew tenta de novo e mostra o motivo."
+  },
+  "dhcp-pool-curto": {
+    "modulo": 11,
+    "problema": "O pool tinha só 3 endereços para 4 computadores. O quarto pedia e não havia mais endereço livre para emprestar.",
+    "solucao": "Aumentando a faixa do pool, sobra endereço para o PC4 e para os próximos computadores que chegarem.",
+    "comando": "ipconfig no computador sem endereço mostra o motivo; compare a faixa do pool com o número de clientes."
+  },
+  "dhcp-duas-redes": {
+    "modulo": 11,
+    "problema": "O roteador ligava duas redes, mas não tinha pool em nenhuma interface, então nenhum PC recebia endereço.",
+    "solucao": "Cada interface atende à sua própria rede com um pool dentro dela. O gateway entregue é o IP da interface, por isso a comunicação entre as redes funciona.",
+    "comando": "ipconfig em um PC de cada rede; confira se o gateway recebido é o IP da interface do roteador daquele lado."
+  },
+  "filtro-convidado": {
+    "modulo": 14,
+    "problema": "Os dois computadores alcançavam o servidor; faltava uma regra que separasse o convidado do funcionário.",
+    "solucao": "A regra nega só a origem 192.168.1.20/32 (um único computador) para a rede do servidor. O funcionário não corresponde a ela e continua passando.",
+    "comando": "ping dos dois computadores até o servidor: a mensagem de proibido vem do roteador que aplica o filtro.",
+    "alem": "Filtro de pacotes (ACL) é visto em detalhe no CCNA; o curso básico apresenta o firewall como conceito."
+  },
+  "filtro-ordem": {
+    "modulo": 14,
+    "problema": "A regra que nega a rede inteira estava antes da que permite o funcionário. Como vale a primeira que corresponde, a de permitir nunca era alcançada.",
+    "solucao": "Com a exceção (permitir o .10) em primeiro lugar, o funcionário passa; o resto da rede cai na regra de negar.",
+    "comando": "Leia as regras do roteador de cima para baixo e pergunte, para cada pacote: qual é a primeira que corresponde?",
+    "alem": "Ordem de regras em ACLs é tema do CCNA."
+  },
+  "filtro-resposta": {
+    "modulo": 15,
+    "problema": "A regra negava tudo que vinha do servidor para a rede dos funcionários, inclusive as respostas. O pedido chegava, a resposta era bloqueada.",
+    "solucao": "Removendo a regra, as respostas voltam. Para permitir só respostas, é preciso um firewall com estado, que lembra as conexões abertas de dentro.",
+    "comando": "O tracert passa pelo roteador e o ping fica sem resposta: sinal de que algo bloqueia a volta.",
+    "alem": "Firewall com estado (stateful) é tema de segurança além do curso básico."
+  },
+  "dns-ping-no-nome": {
+    "modulo": 16,
+    "problema": "O Cliente1 não tinha servidor DNS configurado. O ping pelo IP funcionava, mas o nome não era traduzido.",
+    "solucao": "Com o DNS apontando para 192.168.1.50, o cliente pergunta o endereço de www.loja.local e recebe a resposta do registro.",
+    "comando": "nslookup www.loja.local mostra qual servidor DNS respondeu e qual endereço voltou."
+  },
+  "dns-registro-errado": {
+    "modulo": 16,
+    "problema": "O registro DNS apontava para o endereço antigo do servidor Web. O nome resolvia, mas para um endereço onde não havia mais ninguém.",
+    "solucao": "Com o registro apontando para 192.168.1.60, o nome leva ao servidor certo.",
+    "comando": "nslookup mostra o endereço resolvido; ping nesse endereço mostra se ele responde."
+  },
+  "dns-da-empresa": {
+    "modulo": 16,
+    "problema": "O servidor DNS não tinha nenhum registro e os clientes não sabiam quem era o servidor DNS.",
+    "solucao": "Os registros dão ao servidor a tradução nome → IP, e o DNS configurado nos clientes diz a quem perguntar. São as duas metades necessárias.",
+    "comando": "nslookup intranet.empresa.local testa cada nome em cada cliente."
+  },
+  "nat-sem-volta": {
+    "modulo": 12,
+    "problema": "A resposta do Servidor ia para 192.168.1.10, um endereço privado. O Provedor não tem rota para redes privadas, então descartava a volta.",
+    "solucao": "Com o NAT na Borda, o pacote sai com o endereço público da Borda como origem. O Provedor sabe chegar até ele, e a Borda desfaz a tradução na volta.",
+    "comando": "tracert mostra a ida completa; a falta de resposta aponta para o caminho de volta."
+  },
+  "nat-lados-trocados": {
+    "modulo": 12,
+    "problema": "O NAT estava com \"dentro\" e \"fora\" invertidos, então o tráfego do Cliente1 não era traduzido e a Borda o barrava.",
+    "solucao": "\"Dentro\" é a interface da rede privada e \"fora\" é a do provedor. Com os lados certos, o tráfego que sai da rede privada é traduzido.",
+    "comando": "A mensagem do ping indica quem bloqueou; compare as interfaces do NAT com as redes de cada lado.",
+    "alem": "A configuração de NAT (dentro e fora) é vista no CCNA; o conceito de NAT está no curso básico."
+  },
+  "nat-saida-da-empresa": {
+    "modulo": 12,
+    "problema": "A Borda não tinha IP no lado do provedor, nem rota para a Internet, nem NAT: faltavam as três peças para a empresa sair.",
+    "solucao": "O IP liga a Borda ao provedor, a rota padrão manda para lá tudo o que não é local e o NAT troca os endereços privados pelo público da Borda.",
+    "comando": "Teste por partes: ping no provedor (200.0.0.1), depois no servidor; tracert mostra onde para."
+  },
+  "seg-dhcp-falso": {
+    "modulo": 11,
+    "problema": "Um servidor DHCP falso respondia antes do oficial e entregava a si mesmo como gateway. Os clientes mandavam tudo para ele.",
+    "solucao": "Tirando o equipamento desconhecido da rede, só o R1 responde e os clientes recebem o gateway certo.",
+    "comando": "ipconfig /all mostra quem é o servidor DHCP que entregou o endereço.",
+    "alem": "DHCP snooping, a defesa real, é tema de segurança de switches (CCNA)."
+  },
+  "seg-gateway-falso": {
+    "modulo": 13,
+    "problema": "O notebook do visitante respondia ao ARP pelo IP do gateway. Os clientes podiam mandar o tráfego para ele em vez do roteador.",
+    "solucao": "Sem o visitante usando o IP do gateway, só o R1 responde ao ARP e o tráfego volta a seguir o caminho certo.",
+    "comando": "Capture os pacotes durante um ping e veja quantas respostas ARP chegam para o IP do gateway; arp -a mostra o MAC associado.",
+    "alem": "A inspeção dinâmica de ARP (DAI), a defesa real, é tema do CCNA."
+  },
+  "seg-dns-falso": {
+    "modulo": 16,
+    "problema": "O Cliente1 usava um DNS falso, que respondia banco.local com o endereço de um site falso.",
+    "solucao": "Com o DNS oficial, o nome leva ao servidor verdadeiro. Na vida real, o certificado HTTPS também ajuda a perceber a fraude.",
+    "comando": "nslookup banco.local nos dois clientes: compare o servidor que respondeu e o endereço resolvido."
+  },
+  "seg-bloqueio-demais": {
+    "modulo": 15,
+    "problema": "A regra não tinha protocolo, então valia para todo o tráfego IP: bloqueava o ping e também o site.",
+    "solucao": "Negando só o ICMP, o ping fica bloqueado e o tráfego TCP da porta 80 passa.",
+    "comando": "tnc 10.0.0.10 80 testa o site; ping testa o ICMP. Resultados diferentes mostram o que a regra pega.",
+    "alem": "Filtros por protocolo e porta (ACL estendida) são tema do CCNA."
+  },
+  "seg-feche-telnet": {
+    "modulo": 15,
+    "problema": "O Telnet (porta 23) estava aberto para a rede dos clientes e manda senha sem criptografia.",
+    "solucao": "A regra no R1 nega só TCP 23 vindo da rede dos clientes. SSH e HTTP continuam, e o Admin, que não passa pelo R1, mantém o Telnet.",
+    "comando": "tnc 10.0.0.10 23, 22 e 80 em cada computador mostra quais portas estão acessíveis.",
+    "alem": "Filtros por porta (ACL estendida) são tema do CCNA."
+  },
+  "ipv6-primeiros-passos": {
+    "modulo": 10,
+    "problema": "Os computadores só tinham endereço link-local, que não serve para a rede da empresa.",
+    "solucao": "Com endereços globais no mesmo /64, os três ficam na mesma rede IPv6 e se encontram pela descoberta de vizinhos, sem gateway.",
+    "comando": "ipconfig mostra o link-local e o global; ping 2001:db8:1::20 testa."
+  },
+  "ipv6-roteador-nao-roteia": {
+    "modulo": 10,
+    "problema": "O R1 tinha os endereços certos, mas o roteamento IPv6 estava desligado. Ele respondia por si, mas não encaminhava pacotes de uma rede para outra.",
+    "solucao": "Com o ipv6 unicast-routing, o R1 passa a encaminhar IPv6 entre as interfaces.",
+    "comando": "Ping no gateway funciona e no servidor não: o pacote para no roteador. show ipv6 interface brief e show running-config conferem."
+  },
+  "ipv6-slaac": {
+    "modulo": 10,
+    "problema": "A interface do R1 do lado dos clientes não tinha endereço IPv6 global, então não anunciava prefixo e o SLAAC não tinha com o que montar o endereço.",
+    "solucao": "Com 2001:db8:1::1/64 na interface, o R1 envia o anúncio de roteador (RA) com o prefixo, e cada cliente monta o próprio endereço e usa o R1 como gateway.",
+    "comando": "ipconfig nos clientes mostra se veio prefixo; no R1, show ipv6 interface brief mostra os endereços."
+  },
+  "ipv6-prefixo-errado": {
+    "modulo": 10,
+    "problema": "O endereço do Cliente2 tinha um dígito a mais (2001:db8:11::20). Com /64, ele ficava em outra rede, e o gateway 2001:db8:1::1 ficava fora dela.",
+    "solucao": "Com 2001:db8:1::20, o Cliente2 volta para a rede do gateway e passa a alcançar o servidor.",
+    "comando": "ipconfig nos dois clientes: compare os primeiros 64 bits (os quatro primeiros grupos) dos endereços."
+  },
+  "ipv6-rotas-estaticas": {
+    "modulo": 14,
+    "problema": "Cada roteador só conhecia as redes IPv6 ligadas a ele.",
+    "solucao": "As rotas IPv6 estáticas apontam para o roteador vizinho no enlace, nos dois sentidos, como no IPv4.",
+    "comando": "show ipv6 route no console de cada roteador mostra as redes conhecidas."
+  },
+  "ipv6-dhcpv6": {
+    "modulo": 11,
+    "problema": "Os clientes estavam em DHCPv6, mas o R1 não tinha pool, então ninguém entregava endereço global.",
+    "solucao": "Com o pool DHCPv6, o R1 entrega o endereço; o gateway continua vindo do anúncio de roteador. É o DHCPv6 com estado.",
+    "comando": "ipconfig mostra se o cliente recebeu endereço e por quê não."
+  },
+  "ipv6-registro-aaaa": {
+    "modulo": 16,
+    "problema": "O nome tinha só registro A (IPv4). Sem registro AAAA, o cliente não tinha endereço IPv6 para usar.",
+    "solucao": "Com o AAAA, o nome passa a ter os dois endereços, e o cliente com IPv6 prefere o IPv6, como no Windows.",
+    "comando": "nslookup portal.empresa.local mostra os endereços A e AAAA do nome."
+  },
+  "ospf-tres-roteadores": {
+    "modulo": 14,
+    "problema": "Os roteadores só conheciam as redes ligadas a eles, e a missão proibia rotas estáticas.",
+    "solucao": "Com o OSPF nos três, cada roteador anuncia as redes dos seus comandos network, forma vizinhança com os vizinhos e aprende o resto sozinho.",
+    "comando": "show ip ospf neighbor (vizinhos em FULL) e show ip route (rotas marcadas com O).",
+    "alem": "A configuração do OSPF é tema do CCNA; o curso básico apresenta o roteamento dinâmico como conceito."
+  },
+  "ospf-area-errada": {
+    "modulo": 14,
+    "problema": "O enlace R1–R2 estava na área 0 de um lado e na área 1 do outro. Com áreas diferentes, os dois não formam vizinhança.",
+    "solucao": "Com o enlace na área 0 nos dois lados, R1 e R2 viram vizinhos e trocam as rotas.",
+    "comando": "show ip ospf neighbor mostra quem é vizinho; compare os comandos network dos dois lados do enlace.",
+    "alem": "Áreas e vizinhança OSPF são tema do CCNA."
+  },
+  "ospf-wildcard-errada": {
+    "modulo": 14,
+    "problema": "O R3 usou a máscara 255.255.255.0 onde o comando network espera uma wildcard. A LAN dele não entrava no OSPF e não era anunciada.",
+    "solucao": "A wildcard é o inverso da máscara (0.0.0.255 para /24). Com ela, a rede 192.168.3.0 entra no OSPF e chega aos outros roteadores.",
+    "comando": "show ip route no R1 mostra quais redes chegaram pelo OSPF; show running-config no R3 mostra os comandos network.",
+    "alem": "A wildcard do OSPF é tema do CCNA."
+  },
+  "filial-fora-do-ar": {
+    "modulo": 17,
+    "problema": "Três defeitos ao mesmo tempo: o gateway do PC1 estava errado, o R2 não tinha pool DHCP para a filial e faltava ao R2 a rota de volta para a matriz.",
+    "solucao": "Corrigindo de baixo para cima (endereço, gateway e rota), cada camada volta a funcionar e o caminho fica completo nos dois sentidos.",
+    "comando": "ipconfig em cada PC, ping no gateway e tracert entre as redes: cada teste isola uma camada."
+  },
+  "dois-sites-quatro-defeitos": {
+    "modulo": 17,
+    "problema": "Quatro defeitos: o pool do R1 era pequeno demais, a rota do R1 apontava para um próximo salto inexistente, um filtro no R2 bloqueava a volta e o servidor tinha gateway errado.",
+    "solucao": "Cada correção destrava a camada seguinte: endereço, caminho de ida, caminho de volta e permissão. Só com as quatro o ping fecha.",
+    "comando": "ipconfig, ping e tracert a partir dos dois lados; cada defeito aparece em um teste diferente."
+  },
+  "chefao-cinco-camadas": {
+    "modulo": 17,
+    "problema": "Cinco defeitos em camadas diferentes: cabo do Cliente2, pool do R1, rota do R1 para a filial, filtro no R2 e DNS nos clientes.",
+    "solucao": "O método de baixo para cima (físico, endereço, rota, acesso e nome) evita consertar o nome antes do caminho existir.",
+    "comando": "Siga a ordem: ver os cabos, ipconfig, ping, tracert e nslookup."
+  },
+  "setores-separados": {
+    "modulo": 7,
+    "problema": "Os dois setores estavam na mesma VLAN, então todos se enxergavam, inclusive vendas e financeiro.",
+    "solucao": "Cada VLAN é um domínio de broadcast separado. Com vendas na 10 e financeiro na 20, o switch não leva quadros de um setor para o outro.",
+    "comando": "ping entre setores deve falhar e dentro do setor deve funcionar; confira a VLAN de cada porta no switch.",
+    "alem": "VLANs são tema do CCNA; o curso básico trata do switch e da camada de acesso."
+  },
+  "porta-na-vlan-errada": {
+    "modulo": 7,
+    "problema": "A porta do PC3 estava em outra VLAN. Mesmo com o IP certo, ele ficava em outro domínio de camada 2.",
+    "solucao": "Com a porta na VLAN 10, o PC3 volta para o mesmo domínio dos outros e o ARP os encontra.",
+    "comando": "Compare a VLAN de cada porta do switch (show vlan brief, num switch real).",
+    "alem": "VLANs são tema do CCNA."
+  },
+  "trunk-esquecido": {
+    "modulo": 7,
+    "problema": "O cabo entre os switches estava em modo access e não levava as duas VLANs.",
+    "solucao": "Em trunk, o cabo leva várias VLANs, cada quadro com a etiqueta da sua VLAN, e cada setor alcança o outro prédio.",
+    "comando": "Confira o modo das portas nas duas pontas do cabo entre os switches (show interfaces trunk, num switch real).",
+    "alem": "Trunks 802.1Q são tema do CCNA."
+  },
+  "vlans-sem-gateway": {
+    "modulo": 12,
+    "problema": "As interfaces do roteador estavam ligadas a portas do switch na VLAN errada, então os PCs não alcançavam o próprio gateway.",
+    "solucao": "Com cada interface do roteador na VLAN dos computadores que a usam como gateway, o roteador recebe o tráfego de cada VLAN e encaminha entre elas.",
+    "comando": "ping no gateway a partir de cada PC; confira a VLAN das portas do switch ligadas ao roteador.",
+    "alem": "Roteamento entre VLANs é tema do CCNA."
+  },
+  "dois-andares-mesmas-vlans": {
+    "modulo": 7,
+    "problema": "Tudo estava na VLAN padrão, então os setores não ficavam isolados.",
+    "solucao": "Com vendas e financeiro em VLANs diferentes nos dois switches e o trunk entre eles, cada setor fala com o mesmo setor do outro andar e fica isolado do outro.",
+    "comando": "ping dentro e entre setores, nos dois andares; os resultados mostram o isolamento.",
+    "alem": "VLANs e trunks são tema do CCNA."
+  },
+  "campus-completo": {
+    "modulo": 7,
+    "problema": "Dois defeitos: o cabo entre os prédios não era trunk dos dois lados e o PC4 estava na VLAN errada.",
+    "solucao": "Com o trunk dos dois lados e o PC4 na VLAN 20, cada VLAN atravessa os prédios e o roteador liga as duas VLANs.",
+    "comando": "Teste por partes: dentro do prédio, entre prédios e entre VLANs.",
+    "alem": "VLANs, trunks e roteamento entre VLANs são temas do CCNA."
+  }
+}

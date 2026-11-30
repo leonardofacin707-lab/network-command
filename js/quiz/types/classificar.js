@@ -31,6 +31,7 @@ export default {
         }
       } else {
         sessao.erros++;
+        api.tropeco(`"${item.texto}" não é "${q.grupos[Number(alvo.dataset.grupo)]}": é "${q.grupos[item.grupo]}".`);
         tremer(alvo);
       }
     }

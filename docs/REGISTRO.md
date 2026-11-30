@@ -284,3 +284,10 @@ Atualizado a cada etapa. Convenção: ✅ pronto e testado · 🧪 protótipo (f
 - **Tutorial guiado** (`#/tutorial`): 5 passos que se marcam sozinhos (dois cabos, dois IPs na mesma rede, ping confirmado pelo simulador), com o "por quê" de cada um. Progresso salvo; link na tela inicial e no dashboard.
 - **Sincronizar entre celular e computador** (`#/sincronizar`), sem servidor: código comprimido (ou link com o código depois do `#`), copiar, compartilhar (só se o navegador tiver), colar no outro aparelho, comparar e escolher **Juntar** (melhor de cada item, idempotente) ou **Substituir** (com confirmação). Política de privacidade atualizada.
 - **Testes:** `tests/unit/conta.test.mjs` (9), `tests/unit/tutorial.test.mjs` (4) e `tests/e2e/inicio.test.mjs` (5).
+
+## Explicações ao errar e ao acertar
+
+- **Quiz, múltipla escolha (58):** cada alternativa errada tem o seu "por que não" (`porqueNao` em `data/questions.json`, validado nos testes: uma frase por alternativa errada, `null` na certa). Ao errar, o retorno mostra a alternativa marcada, por que ela não serve e depois a explicação geral.
+- **Quiz, outros tipos (ligar, classificar, ordenar, número):** cada tropeço é registrado com o motivo (ex.: "X não combina com Y: esse é o par de Z"; "X não vem na posição 2: o lugar dele é o 4º"; as duas tentativas no cálculo) e aparece no retorno em "Onde você tropeçou", junto da explicação.
+- **Missões e Campus (51):** `data/licoes.json` com o problema, por que a correção funciona, como diagnosticar da próxima vez e o módulo do curso. Mostrado ao concluir. Quando o tema vai além do curso básico (VLAN, trunk, OSPF, filtros, DHCP snooping, DAI), a lição avisa que é assunto do CCNA.
+- **Testes:** validação de dados das duas partes, 2 unitários de lição, 1 e2e de tropeço no ligar e asserções novas nos e2e de erro no quiz e de conclusão de missão.

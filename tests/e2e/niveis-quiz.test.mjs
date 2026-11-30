@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { iniciarServidor } from '../helpers/servidor.mjs';
 import { abrirNavegador, novaPagina } from '../helpers/navegador.mjs';
-import { lerResultado, lerHud } from '../helpers/jogador.mjs';
+import { lerResultado, lerHud, legado, jogarNivel } from '../helpers/jogador.mjs';
 
 let servidor, navegador;
 before(async () => { servidor = await iniciarServidor(); navegador = await abrirNavegador(); });
@@ -109,8 +109,25 @@ test('errar uma pergunta do nível 4 mostra o feedback com a explicação', asyn
   await pagina.locator('.no[data-nivel="4"]').click();
   await pagina.locator('.card').waitFor();
   const q = perguntas.find(p => p.id === 'ethernet-001');
-  await pagina.locator('.op').filter({ hasNotText: exato(q.alternativas[q.correta]) }).first().click();
+  const errada = pagina.locator('.op').filter({ hasNotText: exato(q.alternativas[q.correta]) }).first();
+  const marcada = q.alternativas.indexOf((await errada.innerText()).trim());
+  await errada.click();
   const fb = await pagina.locator('#feedback .fb').innerText();
   assert.match(fb, /Não foi dessa vez.*MAC de destino/s);
+  // além da explicação geral, diz por que a alternativa marcada não serve
+  assert.ok(fb.includes('Por que não'), fb);
+  assert.ok(fb.includes(q.porqueNao[marcada]), fb);
+  await contexto.close();
+});
+
+test('nos desafios de ligar, o retorno mostra onde o jogador tropeçou', async () => {
+  const { pagina, contexto } = await abrirMapa();
+  const nivel = legado.find(n => n.desafios.some(d => d.tipo === 'ligar'));
+  const i = nivel.desafios.findIndex(d => d.tipo === 'ligar');
+  const d = nivel.desafios[i];
+  let retorno = '';
+  await jogarNivel(pagina, nivel.id, { falhas: { [i]: 'par-errado' }, aoRetorno: (j, _, texto) => { if (j === i) retorno = texto; } });
+  assert.match(retorno, /Onde você tropeçou/);
+  assert.ok(retorno.includes(`"${d.pares[0][0]}" não combina com "${d.pares[1][1]}": esse é o par de "${d.pares[1][0]}".`), retorno);
   await contexto.close();
 });

@@ -44,6 +44,7 @@ test('cabo esquecido: verificar falha com motivo, ligar o cabo cumpre e dá XP u
   assert.equal(await pagina.locator('#m-objetivos li.falha').count(), 2);
   assert.match(await pagina.locator('#m-msg').innerText(), /Ainda há objetivos/);
   assert.equal((await salvo()).missoes['cabo-esquecido'].concluida, false);
+  assert.equal(await pagina.locator('.licao').count(), 0, 'a lição só aparece depois de concluir');
   // investigar pelo terminal, como o jogador faria
   await disp('pc3').click();
   await pagina.fill('#term-entrada', 'ping 192.168.1.10');
@@ -56,6 +57,8 @@ test('cabo esquecido: verificar falha com motivo, ligar o cabo cumpre e dá XP u
   await pagina.locator('#m-verificar').click();
   assert.equal(await pagina.locator('#m-objetivos li.ok').count(), 2);
   assert.match(await pagina.locator('#m-msg').innerText(), /Missão concluída! \+100 XP/);
+  const licao = await pagina.locator('.licao').innerText();
+  assert.match(licao, /O que aconteceu nesta missão[\s\S]*O PC3 estava sem cabo[\s\S]*Como diagnosticar[\s\S]*Módulo 6: Mídia de rede/);
   const e = await salvo();
   assert.equal(e.missoes['cabo-esquecido'].concluida, true);
   assert.equal(e.missoes['cabo-esquecido'].xp, 100);

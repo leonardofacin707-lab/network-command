@@ -24,10 +24,12 @@ export default {
       api.finalizar(true, pontosPorErros(sessao.erros));
     } else if (sessao.erros === 0) {
       sessao.erros++;
+      api.tropeco(`Primeira tentativa: ${valor.toLocaleString('pt-BR')}${q.unidade ? ' ' + q.unidade : ''}.`);
       tremer($('#resp-num'));
       $('#msg-num').textContent = 'Ainda não. Dica: ' + q.dica;
     } else {
       $('#resp-num').disabled = true;
+      api.tropeco(`Segunda tentativa: ${valor.toLocaleString('pt-BR')}${q.unidade ? ' ' + q.unidade : ''}. A resposta certa é ${q.resposta.toLocaleString('pt-BR')}${q.unidade ? ' ' + q.unidade : ''}.`);
       $('#msg-num').textContent = `A resposta era ${q.resposta.toLocaleString('pt-BR')} ${q.unidade || ''}.`;
       api.finalizar(false, 0);
     }

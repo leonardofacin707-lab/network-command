@@ -15,6 +15,10 @@ export default {
       if (Number(b.dataset.op) === q.correta) b.classList.add('certa');
     });
     if (escolhida === q.correta) api.finalizar(true, 100);
-    else { alvo.classList.add('errada'); api.finalizar(false, 0); }
+    else {
+      alvo.classList.add('errada');
+      api.tropeco(`Você marcou "${q.alternativas[escolhida]}". ${q.porqueNao?.[escolhida] ?? ''}`.trim());
+      api.finalizar(false, 0);
+    }
   }
 };

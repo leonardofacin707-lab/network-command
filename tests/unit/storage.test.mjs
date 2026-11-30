@@ -83,8 +83,10 @@ test('sem localStorage ou com erro ao salvar, o jogo segue funcionando', () => {
 });
 
 test('o estado salvo não contém senhas nem campos desconhecidos', () => {
-  const e = normalizar({ versao: 2, senha: '123', token: 'abc', perfil: { nome: 'A', email: 'a@b.c' }, quiz: { melhor: {} } }, ref);
-  assert.equal(JSON.stringify(e).includes('123'), false);
+  // valores bem distintos: "123" aparecia por acaso na data de criação (criadoEm) e deixava o teste instável
+  const e = normalizar({ versao: 2, senha: 'senha-secreta-xyz', token: 'token-secreto-xyz', perfil: { nome: 'A', email: 'a@b.c' }, quiz: { melhor: {} } }, ref);
+  assert.equal(JSON.stringify(e).includes('secreta-xyz'), false);
+  assert.equal(JSON.stringify(e).includes('secreto-xyz'), false);
   assert.equal('email' in e.perfil, false);
   assert.deepEqual(Object.keys(e).sort(), ['config', 'conquistas', 'datacenter', 'diario', 'empresa', 'lab', 'missoes', 'perfil', 'quiz', 'simulados', 'tutorial', 'versao']);
 });

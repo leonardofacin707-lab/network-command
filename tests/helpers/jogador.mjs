@@ -58,14 +58,15 @@ export async function abrirNivel(pagina, id) {
   await pagina.locator('.card').waitFor();
 }
 
-/** Joga um nível inteiro. falhas = { indiceDoDesafio: 'errar' | 'par-errado' }. aoAbrir roda a cada desafio. */
-export async function jogarNivel(pagina, id, { falhas = {}, aoAbrir } = {}) {
+/** Joga um nível inteiro. falhas = { indiceDoDesafio: 'errar' | 'par-errado' }. aoAbrir roda a cada desafio; aoRetorno recebe o texto do retorno. */
+export async function jogarNivel(pagina, id, { falhas = {}, aoAbrir, aoRetorno } = {}) {
   await abrirNivel(pagina, id);
   const desafios = legado.find(n => n.id === id).desafios;
   for (let i = 0; i < desafios.length; i++) {
     if (aoAbrir) await aoAbrir(i, desafios[i]);
     await resolver(pagina, desafios[i], falhas[i]);
     await pagina.locator('#feedback .fb').waitFor();
+    if (aoRetorno) await aoRetorno(i, desafios[i], await pagina.locator('#feedback .fb').innerText());
     await pagina.locator('[data-acao="proximo"]').click();
   }
   return lerResultado(pagina);

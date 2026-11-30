@@ -29,6 +29,8 @@ export default {
       if (sessao.est.feitos === q.pares.length) api.finalizar(true, pontosPorErros(sessao.erros));
     } else {
       sessao.erros++;
+      const e = q.pares[Number(esq.dataset.esq)], d = q.pares[Number(dir.dataset.dir)];
+      api.tropeco(`"${e.esquerda}" não combina com "${d.direita}": esse é o par de "${d.esquerda}".`);
       tremer(dir);
       dir.classList.remove('sel');
     }

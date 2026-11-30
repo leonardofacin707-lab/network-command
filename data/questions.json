@@ -16,7 +16,13 @@
     ],
     "correta": 0,
     "explicacao": "A Internet é uma \"rede de redes\". Milhares de redes independentes cooperam porque seguem os mesmos padrões, e nenhuma pessoa ou empresa controla tudo.",
-    "modulo": 1
+    "modulo": 1,
+    "porqueNao": [
+      null,
+      "Nenhum governo controla a Internet inteira: os servidores e as redes pertencem a milhares de organizações diferentes, no mundo todo.",
+      "As operadoras administram só as próprias redes; a Internet é a soma de muitas redes independentes que combinam padrões.",
+      "Fabricar equipamentos não dá posse da rede: roteadores de várias marcas funcionam juntos porque seguem os mesmos padrões."
+    ]
   },
   {
     "id": "fundamentos-002",
@@ -86,7 +92,13 @@
     ],
     "correta": 0,
     "explicacao": "Largura de banda é a capacidade teórica do meio. A taxa de transferência é o que realmente passa, e cai por causa do volume de dados, do tipo de tráfego e da latência no caminho.",
-    "modulo": 1
+    "modulo": 1,
+    "porqueNao": [
+      null,
+      "A largura de banda é o máximo teórico (os 300 Mbps do plano); os 210 Mbps medidos são o que de fato passou.",
+      "Latência é tempo (em milissegundos), não quantidade de dados por segundo.",
+      "A frequência do Wi-Fi é a faixa de rádio usada, não uma medida de quantos dados chegam por segundo."
+    ]
   },
   {
     "id": "fundamentos-005",
@@ -105,7 +117,13 @@
     ],
     "correta": 0,
     "explicacao": "Latência é o atraso da viagem. Quanto mais dispositivos e distância entre origem e destino, maior tende a ser a latência.",
-    "modulo": 1
+    "modulo": 1,
+    "porqueNao": [
+      null,
+      "Largura de banda é a capacidade do meio (quantos bits por segundo cabem), não o tempo de viagem.",
+      "Taxa de transferência é quanto realmente passa por segundo; o atraso da viagem é a latência.",
+      "Encapsulamento é colocar os dados dentro dos cabeçalhos de cada camada, não um tempo."
+    ]
   },
   {
     "id": "fundamentos-006",
@@ -197,7 +215,13 @@
     ],
     "correta": 0,
     "explicacao": "Com o SSID oculto, a rede não aparece na lista. Você adiciona manualmente digitando o SSID, o tipo de segurança e a senha exatamente como estão no roteador.",
-    "modulo": 3
+    "modulo": 3,
+    "porqueNao": [
+      null,
+      "A lista de redes Wi-Fi vem do rádio Wi-Fi, que funciona com ou sem dados móveis.",
+      "Bluetooth e Wi-Fi podem disputar a faixa de 2,4 GHz, mas o Bluetooth não impede o celular de listar redes.",
+      "Uma rede só com cabo não tem Wi-Fi; se é uma rede sem fio, ela aceita conexão sem fio."
+    ]
   },
   {
     "id": "fundamentos-009",
@@ -216,7 +240,13 @@
     ],
     "correta": 0,
     "explicacao": "Em redes que você não controla, alguém pode capturar o tráfego. A VPN cria um túnel criptografado, e login ou senha nunca devem trafegar em texto puro.",
-    "modulo": 3
+    "modulo": 3,
+    "porqueNao": [
+      null,
+      "O Wi-Fi público não é seguro por padrão: muitas vezes nem tem senha, e o tráfego pode ser capturado.",
+      "O modo avião com Wi-Fi ligado continua transmitindo e conectado à mesma rede; não esconde nada.",
+      "Sinal forte não prova que a rede é legítima: um golpista pode criar uma rede falsa com o mesmo nome bem perto de você."
+    ]
   },
   {
     "id": "fundamentos-010",
@@ -286,7 +316,13 @@
     ],
     "correta": 0,
     "explicacao": "Um host vira servidor quando roda software de servidor (web, e-mail, arquivos). O mesmo computador pode ser cliente e servidor ao mesmo tempo.",
-    "modulo": 2
+    "modulo": 2,
+    "porqueNao": [
+      null,
+      "Um disco grande ajuda a guardar dados, mas o que faz um computador ser servidor é rodar o software de servidor.",
+      "A marca do processador não muda o papel do computador na rede.",
+      "O meio de conexão não importa: um servidor pode estar no cabo ou no Wi-Fi."
+    ]
   },
   {
     "id": "fundamentos-012",
@@ -305,7 +341,13 @@
     ],
     "correta": 0,
     "explicacao": "A P2P é barata e simples, mas não escala bem, não tem gestão central, é menos segura e o desempenho cai quando todos são cliente e servidor ao mesmo tempo.",
-    "modulo": 2
+    "modulo": 2,
+    "porqueNao": [
+      null,
+      "É o contrário: a P2P é barata porque não precisa de servidor nem de equipamento especial.",
+      "A P2P justamente não tem servidor dedicado: cada computador é cliente e servidor ao mesmo tempo.",
+      "Com poucos computadores a P2P é fácil de montar; o problema aparece quando a rede cresce."
+    ]
   },
   {
     "id": "fundamentos-013",
@@ -350,7 +392,13 @@
     ],
     "correta": 0,
     "explicacao": "Por padrão, o roteador doméstico junta portas LAN e Wi-Fi na mesma LAN. A porta Internet é a única que fica em outra rede.",
-    "modulo": 4
+    "modulo": 4,
+    "porqueNao": [
+      null,
+      "O roteador doméstico junta portas LAN e Wi-Fi na mesma rede local, por isso o celular enxerga a impressora ligada no cabo.",
+      "Os aparelhos da mesma LAN conversam direto pelo roteador doméstico, sem passar pela Internet.",
+      "Por causa do NAT, o provedor enxerga só o endereço público do roteador, não cada aparelho da casa."
+    ]
   },
   {
     "id": "fundamentos-015",
@@ -395,7 +443,13 @@
     ],
     "correta": 0,
     "explicacao": "Wi-Fi doméstico usa as faixas não licenciadas de 2,4 GHz e 5 GHz. O Bluetooth divide a faixa de 2,4 GHz, então os 5 GHz evitam essa disputa.",
-    "modulo": 4
+    "modulo": 4,
+    "porqueNao": [
+      null,
+      "Os 2,4 GHz são justamente a faixa do Bluetooth, então a disputa continuaria.",
+      "O Wi-Fi doméstico usa 2,4 GHz e 5 GHz; 900 MHz não é a faixa do Wi-Fi de casa.",
+      "O Bluetooth usa rádio, na faixa de 2,4 GHz: é por isso que ele pode atrapalhar."
+    ]
   },
   {
     "id": "fundamentos-017",
@@ -448,7 +502,13 @@
     ],
     "correta": 0,
     "explicacao": "Os critérios são distância, ambiente, quantidade e velocidade dos dados, e custo. A cor da capa só ajuda na organização.",
-    "modulo": 6
+    "modulo": 6,
+    "porqueNao": [
+      null,
+      "A distância é um critério sim: cada meio tem um alcance máximo (o cobre UTP, por exemplo, vai até 100 m).",
+      "O ambiente é um critério sim: interferência elétrica, umidade e área externa mudam o meio indicado.",
+      "O custo é um critério sim: fibra, cobre e sem fio têm preços de material e instalação diferentes."
+    ]
   },
   {
     "id": "osi-tcpip-001",
@@ -467,7 +527,13 @@
     ],
     "correta": 0,
     "explicacao": "Assim como uma conversa precisa de idioma, ritmo e confirmação, os computadores precisam de regras comuns: formato, tamanho, temporização, codificação e forma de entrega.",
-    "modulo": 5
+    "modulo": 5,
+    "porqueNao": [
+      null,
+      "O cabo é o meio físico; o protocolo são as regras da comunicação que passa por ele.",
+      "O antivírus é um programa de segurança; protocolo é um conjunto de regras de comunicação.",
+      "O endereço digitado é uma URL; o protocolo (como HTTP) é a regra usada para buscar o que ela aponta."
+    ]
   },
   {
     "id": "osi-tcpip-002",
@@ -637,7 +703,13 @@
     ],
     "correta": 0,
     "explicacao": "Cada proposta de padrão passa por discussão e testes, e tudo fica registrado em RFCs numeradas, mantidas por organizações como a IETF.",
-    "modulo": 5
+    "modulo": 5,
+    "porqueNao": [
+      null,
+      "O manual de um roteador documenta aquele produto, não a evolução de um padrão da Internet.",
+      "Os padrões são documentos públicos (RFCs), não arquivos escondidos em programas.",
+      "A tabela de roteamento guarda caminhos para redes, não a história dos padrões."
+    ]
   },
   {
     "id": "osi-tcpip-008",
@@ -656,7 +728,13 @@
     ],
     "correta": 0,
     "explicacao": "As camadas separam responsabilidades. Isso facilita projetar protocolos, permite que produtos de fabricantes diferentes funcionem juntos e cria uma linguagem comum para descrever a rede.",
-    "modulo": 5
+    "modulo": 5,
+    "porqueNao": [
+      null,
+      "As camadas organizam a comunicação; a camada física (os cabos ou o rádio) continua existindo.",
+      "O modelo em camadas não traz segurança automática; proteção depende de protocolos e controles próprios.",
+      "O endereçamento IP é justamente o trabalho da camada de rede; o modelo não dispensa nada disso."
+    ]
   },
   {
     "id": "osi-tcpip-009",
@@ -675,7 +753,13 @@
     ],
     "correta": 0,
     "explicacao": "Padrões abertos garantem que qualquer dispositivo que implemente as mesmas regras consiga se comunicar, não importa o fabricante.",
-    "modulo": 5
+    "modulo": 5,
+    "porqueNao": [
+      null,
+      "Não há acordo entre marcas: o que garante a comunicação são padrões abertos que todos implementam.",
+      "Um site feito com padrões abertos funciona em qualquer aparelho que siga esses padrões.",
+      "A operadora transporta os pacotes; não converte o conteúdo para cada marca."
+    ]
   },
   {
     "nivel": 4,
@@ -694,7 +778,13 @@
     ],
     "correta": 0,
     "explicacao": "O switch trabalha na camada 2. Ele lê o MAC de destino do quadro e procura esse endereço na sua tabela de endereços MAC, que diz em qual porta o destinatário está.",
-    "modulo": 7
+    "modulo": 7,
+    "porqueNao": [
+      null,
+      "Tabela de rotas e IP de destino são coisas do roteador (camada 3); o switch decide pelo MAC.",
+      "O DNS traduz nomes para IP; o switch nem olha nomes ou endereços IP.",
+      "O tamanho do quadro não escolhe a porta: o MAC de destino é que diz onde está o destinatário."
+    ]
   },
   {
     "nivel": 4,
@@ -782,7 +872,13 @@
     ],
     "correta": 0,
     "explicacao": "O switch aprende olhando o MAC de origem: guarda na tabela que aquele endereço está na porta por onde o quadro chegou. Ninguém precisa cadastrar nada.",
-    "modulo": 7
+    "modulo": 7,
+    "porqueNao": [
+      null,
+      "O switch aprende sozinho, sem cadastro, e encaminha o quadro normalmente.",
+      "A tabela de rotas é do roteador e guarda redes IP, não endereços MAC.",
+      "O switch não altera o MAC de origem; ele apenas anota em que porta esse MAC está."
+    ]
   },
   {
     "nivel": 4,
@@ -862,7 +958,13 @@
     ],
     "correta": 0,
     "explicacao": "No full-duplex cada sentido tem seu próprio caminho. Por isso o dispositivo transmite e recebe ao mesmo tempo, e as colisões deixam de existir nesse enlace.",
-    "modulo": 7
+    "modulo": 7,
+    "porqueNao": [
+      null,
+      "Full-duplex não reserva velocidade para ninguém: cada sentido usa a velocidade toda do enlace.",
+      "A distância máxima depende do meio (cabo ou fibra), não do modo duplex.",
+      "Trocar o MAC de origem não tem relação com duplex; o switch nunca muda o MAC de origem."
+    ]
   },
   {
     "nivel": 4,
@@ -881,7 +983,13 @@
     ],
     "correta": 0,
     "explicacao": "Um MAC tem 6 bytes em hexadecimal. O segundo tem só 5 bytes, o terceiro usa a letra G (fora do hexadecimal 0 a F) e o último é um endereço IPv4.",
-    "modulo": 7
+    "modulo": 7,
+    "porqueNao": [
+      null,
+      "Tem só 5 bytes; um MAC tem 6 bytes (12 dígitos hexadecimais).",
+      "A letra G não existe no hexadecimal, que só vai de 0 a 9 e de A a F.",
+      "Esse é um endereço IPv4 (4 números decimais com pontos), não um MAC."
+    ]
   },
   {
     "nivel": 5,
@@ -1006,7 +1114,13 @@
     ],
     "correta": 0,
     "explicacao": "Os bits 1 da máscara marcam a parte de rede do endereço, e os bits 0 marcam a parte de host. É assim que o dispositivo descobre se o destino está na sua rede ou fora dela.",
-    "modulo": 8
+    "modulo": 8,
+    "porqueNao": [
+      null,
+      "A máscara não esconde nada; ela é usada pelo próprio dispositivo para separar rede e host.",
+      "Criptografia é trabalho de protocolos como TLS ou IPsec, não da máscara.",
+      "A velocidade da placa é negociada no enlace (camada 1 e 2); a máscara é da camada de rede."
+    ]
   },
   {
     "nivel": 5,
@@ -1025,7 +1139,13 @@
     ],
     "correta": 0,
     "explicacao": "O bloco 169.254.0.0/16 é de endereços link-local (APIPA). O sistema se atribui um deles quando não consegue obter um endereço do DHCP. Costuma indicar falha ao pedir endereço.",
-    "modulo": 9
+    "modulo": 9,
+    "porqueNao": [
+      null,
+      "O loopback é 127.0.0.1 (bloco 127.0.0.0/8), não 169.254.",
+      "169.254.0.0/16 é reservado para link-local; nunca é um endereço público.",
+      "Multicast usa o bloco 224.0.0.0 a 239.255.255.255, não 169.254."
+    ]
   },
   {
     "nivel": 5,
@@ -1062,7 +1182,13 @@
     ],
     "correta": 0,
     "explicacao": "Com /24, os 8 últimos bits são de host. O broadcast é o endereço com todos esses bits em 1, ou seja, 192.168.10.255. O .254 é o último host utilizável, e o .1 é só um host.",
-    "modulo": 9
+    "modulo": 9,
+    "porqueNao": [
+      null,
+      "O .254 é o último host utilizável; o broadcast é o endereço seguinte, com todos os bits de host em 1.",
+      "Esse seria o broadcast de uma /16 (192.168.0.0/16); na /24 só o último octeto é de host.",
+      "O .1 é um host comum (muitas vezes o gateway), não o broadcast."
+    ]
   },
   {
     "nivel": 5,
@@ -1081,7 +1207,13 @@
     ],
     "correta": 0,
     "explicacao": "Com a máscara /24, os três primeiros octetos definem a rede. Só 192.168.1.200 tem a rede 192.168.1.0. Os outros ficam em redes diferentes e precisariam de um roteador para conversar.",
-    "modulo": 8
+    "modulo": 8,
+    "porqueNao": [
+      null,
+      "O terceiro octeto é 2, então está na rede 192.168.2.0, diferente de 192.168.1.0.",
+      "O terceiro octeto é 10, então está na rede 192.168.10.0, diferente de 192.168.1.0.",
+      "Começa com 10, então está em outra rede, totalmente diferente de 192.168.1.0."
+    ]
   },
   {
     "nivel": 6,
@@ -1130,7 +1262,13 @@
     ],
     "correta": 0,
     "explicacao": "Uma /26 tem 24 bits 1 nos três primeiros octetos mais 2 bits 1 no último: 11000000 = 192. A máscara é 255.255.255.192.",
-    "modulo": 9
+    "modulo": 9,
+    "porqueNao": [
+      null,
+      "255.255.255.224 é a máscara da /27 (três bits 1 no último octeto: 11100000).",
+      "255.255.255.128 é a máscara da /25 (um bit 1 no último octeto: 10000000).",
+      "255.255.255.240 é a máscara da /28 (quatro bits 1 no último octeto: 11110000)."
+    ]
   },
   {
     "nivel": 6,
@@ -1223,7 +1361,13 @@
     ],
     "correta": 0,
     "explicacao": "Precisamos de 50 hosts úteis. Uma /27 só tem 30, então não serve. A /26 tem 62 e é a menor que comporta os 50. A /25 e a /24 funcionam, mas desperdiçam endereços.",
-    "modulo": 9
+    "modulo": 9,
+    "porqueNao": [
+      null,
+      "A /27 tem só 30 hosts úteis (32 − 2), menos que os 50 pedidos.",
+      "A /25 serve, mas sobram 76 endereços: a /26 já comporta os 50 com menos desperdício.",
+      "A /24 serve, mas sobram mais de 200 endereços: não é o menor bloco possível."
+    ]
   },
   {
     "nivel": 6,
@@ -1275,7 +1419,13 @@
     ],
     "correta": 0,
     "explicacao": "Uma /20 tem máscara 255.255.240.0, e o terceiro octeto avança de 16 em 16 (0, 16, 32, 48…). O valor 45 está no bloco que começa em 32, então a rede é 172.16.32.0.",
-    "modulo": 9
+    "modulo": 9,
+    "porqueNao": [
+      null,
+      "Isso seria o resultado de uma /24; com /20 o terceiro octeto também é parcialmente de host.",
+      "Os blocos de uma /20 andam de 16 em 16 no terceiro octeto (0, 16, 32, 48); 40 não é início de bloco.",
+      "172.16.0.0 é o primeiro bloco (0 a 15); o 45 fica no bloco de 32 a 47."
+    ]
   },
   {
     "nivel": 7,
@@ -1309,7 +1459,13 @@
     ],
     "correta": 0,
     "explicacao": "O espaço de 32 bits do IPv4 não comporta tantos dispositivos. O IPv6 usa 128 bits, o que permite dar endereços a praticamente qualquer dispositivo, além de simplificar alguns processos de rede.",
-    "modulo": 10
+    "modulo": 10,
+    "porqueNao": [
+      null,
+      "O IPv4 funciona normalmente no Wi-Fi; o problema é a falta de endereços.",
+      "Cabos não leem endereços; o endereçamento é da camada de rede, não da física.",
+      "O IPv6 continua precisando de switches e roteadores no caminho."
+    ]
   },
   {
     "nivel": 7,
@@ -1328,7 +1484,13 @@
     ],
     "correta": 0,
     "explicacao": "Um endereço IPv6 tem 8 grupos de 16 bits (4 dígitos hexadecimais cada), como 2001:0db8:acad:0001:0000:0000:0000:0010. Os quatro números decimais são o formato do IPv4, e os seis pares são o do endereço MAC.",
-    "modulo": 10
+    "modulo": 10,
+    "porqueNao": [
+      null,
+      "Quatro números decimais com pontos é o formato do IPv4.",
+      "Seis pares hexadecimais é o formato do endereço MAC.",
+      "O IPv6 tem 128 bits escritos em hexadecimal, divididos em 8 grupos; não é um número decimal único."
+    ]
   },
   {
     "nivel": 7,
@@ -1347,7 +1509,13 @@
     ],
     "correta": 0,
     "explicacao": "Zeros à esquerda de cada grupo podem ser omitidos, e uma sequência de grupos só de zeros pode virar \"::\", mas uma única vez no endereço. Por isso a forma correta é 2001:db8::1.",
-    "modulo": 10
+    "modulo": 10,
+    "porqueNao": [
+      null,
+      "Faltam os grupos de zeros: sem o \"::\" o endereço fica com só 3 grupos, o que é inválido.",
+      "O \"::\" só pode aparecer uma vez; com dois, não daria para saber quantos zeros há em cada lugar.",
+      "Três dois-pontos seguidos \":::\" não existem na notação IPv6."
+    ]
   },
   {
     "nivel": 7,
@@ -1410,7 +1578,13 @@
     ],
     "correta": 0,
     "explicacao": "O IPv6 não tem broadcast. Para falar com vários destinos usa multicast, e o anycast entrega ao destino mais próximo de um grupo. Funções que no IPv4 usavam broadcast passam a usar endereços multicast, como o ff02::1 (todos os nós do enlace).",
-    "modulo": 10
+    "modulo": 10,
+    "porqueNao": [
+      null,
+      "O IPv6 não tem broadcast de nenhum tipo, nem só para roteadores.",
+      "O IPv6 fala com vários destinos ao mesmo tempo usando multicast.",
+      "ff:ff:ff:ff lembra o broadcast MAC, mas o IPv6 não tem broadcast; usa endereços multicast como ff02::1."
+    ]
   },
   {
     "nivel": 7,
@@ -1491,7 +1665,13 @@
     ],
     "correta": 0,
     "explicacao": "O DHCP (Dynamic Host Configuration Protocol) configura os hosts automaticamente, sem ninguém digitar endereços. Traduzir nomes é função do DNS, e trocar endereços privados por públicos é função do NAT.",
-    "modulo": 11
+    "modulo": 11,
+    "porqueNao": [
+      null,
+      "Traduzir nomes em endereços é o trabalho do DNS.",
+      "Trocar endereços privados por públicos é o trabalho do NAT.",
+      "O DHCP não criptografa nada; ele só entrega a configuração de rede."
+    ]
   },
   {
     "nivel": 8,
@@ -1528,7 +1708,13 @@
     ],
     "correta": 0,
     "explicacao": "Ao conectar, o cliente não tem endereço IP e não sabe qual é o servidor. Por isso grita para toda a rede local, e qualquer servidor DHCP que ouvir pode responder.",
-    "modulo": 12
+    "modulo": 12,
+    "porqueNao": [
+      null,
+      "Broadcast não tem relação com criptografia: a mensagem vai para todos, sem proteção.",
+      "O servidor DHCP também recebe mensagens diretas (por exemplo, na renovação); o broadcast inicial é necessidade do cliente.",
+      "O switch encaminha unicast normalmente; ele não exige broadcast."
+    ]
   },
   {
     "nivel": 8,
@@ -1562,7 +1748,13 @@
     ],
     "correta": 0,
     "explicacao": "O servidor empresta o endereço por um tempo determinado. Antes de expirar, o cliente pede a renovação. Se não renovar, o endereço volta para o conjunto de endereços disponíveis.",
-    "modulo": 11
+    "modulo": 11,
+    "porqueNao": [
+      null,
+      "A concessão é um tempo de uso, não uma cobrança.",
+      "Isso seria o tamanho do conjunto de endereços (pool); a concessão é por quanto tempo cada endereço vale.",
+      "O cliente não precisa decorar o servidor: ele o encontra pelo broadcast do DHCPDISCOVER."
+    ]
   },
   {
     "nivel": 8,
@@ -1581,7 +1773,13 @@
     ],
     "correta": 0,
     "explicacao": "Endereços como 192.168.0.15 são privados e não são roteados na Internet. O NAT, normalmente no roteador, troca o endereço privado por um público na saída e faz o caminho inverso na volta. Isso também economiza endereços IPv4.",
-    "modulo": 12
+    "modulo": 12,
+    "porqueNao": [
+      null,
+      "O NAT é uma tradução de endereços; não tem nada a ver com a ligação elétrica.",
+      "A velocidade do plano é definida pelo provedor no enlace; o NAT não a determina.",
+      "O NAT mexe em endereços IP (e portas), não em endereços MAC."
+    ]
   },
   {
     "nivel": 8,
@@ -1694,7 +1892,13 @@
     ],
     "correta": 0,
     "explicacao": "Para montar o quadro, o host precisa do MAC de destino, mas só conhece o IP. O ARP (Address Resolution Protocol) faz essa ligação dentro da rede local. Nomes são resolvidos pelo DNS e endereços são entregues pelo DHCP.",
-    "modulo": 13
+    "modulo": 13,
+    "porqueNao": [
+      null,
+      "Descobrir o IP a partir de um nome é o trabalho do DNS.",
+      "Entregar endereços IP automaticamente é o trabalho do DHCP.",
+      "Escolher caminhos entre redes é o roteamento; o ARP só funciona dentro da rede local."
+    ]
   },
   {
     "nivel": 9,
@@ -1731,7 +1935,13 @@
     ],
     "correta": 0,
     "explicacao": "O quadro só atravessa a rede local. O endereço IP de destino continua sendo o do host distante, mas o MAC de destino é o do gateway, que recebe o quadro e encaminha o pacote adiante. O PC descobre o MAC do gateway com o ARP.",
-    "modulo": 13
+    "modulo": 13,
+    "porqueNao": [
+      null,
+      "O ARP não atravessa roteadores: ele só descobre MACs da própria rede local.",
+      "O quadro vai direto para quem deve recebê-lo; broadcast só é usado em casos como o próprio pedido ARP.",
+      "O switch não é o destino: ele só encaminha o quadro até o gateway."
+    ]
   },
   {
     "nivel": 9,
@@ -1795,7 +2005,13 @@
     ],
     "correta": 0,
     "explicacao": "As três rotas correspondem ao destino, mas o roteador escolhe a mais específica, a de prefixo mais longo. A /24 vence a /8, e a rota padrão só é usada quando nada mais corresponde.",
-    "modulo": 0
+    "modulo": 0,
+    "porqueNao": [
+      null,
+      "O roteador não usa a primeira rota da lista: usa a de prefixo mais longo (a mais específica).",
+      "A rota padrão só vale quando nenhuma rota mais específica corresponde.",
+      "Ter várias rotas que correspondem é normal; o roteador escolhe a mais específica."
+    ]
   },
   {
     "nivel": 9,
@@ -1852,7 +2068,13 @@
     ],
     "correta": 0,
     "explicacao": "Dentro da própria rede o ARP basta, e o gateway não é necessário. Para qualquer destino em outra rede, o host não sabe para onde enviar. Esse é um defeito clássico que o laboratório reproduz.",
-    "modulo": 12
+    "modulo": 12,
+    "porqueNao": [
+      null,
+      "O switch não roteia entre redes; para sair da rede é preciso um gateway.",
+      "É o contrário: sem gateway, a Internet (outra rede) fica inalcançável; a rede local continua funcionando.",
+      "A placa de rede continua funcionando; só não há caminho para fora da rede."
+    ]
   },
   {
     "nivel": 9,
@@ -1871,7 +2093,13 @@
     ],
     "correta": 0,
     "explicacao": "Sem rota, o roteador não sabe para onde enviar e descarta o pacote. Normalmente avisa a origem com uma mensagem ICMP de destino inalcançável. É o que aparece no ping quando falta rota.",
-    "modulo": 14
+    "modulo": 14,
+    "porqueNao": [
+      null,
+      "Roteadores não inundam pacotes por todas as interfaces; quem inunda quadros desconhecidos é o switch.",
+      "O roteador não guarda pacotes esperando rotas: sem rota, descarta na hora.",
+      "O switch não decide destinos entre redes; isso é papel do roteador."
+    ]
   },
   {
     "nivel": 10,
@@ -1890,7 +2118,13 @@
     ],
     "correta": 0,
     "explicacao": "O TCP é orientado a conexão e confiável: numera os dados, o destino confirma o que recebeu e o que se perde é reenviado. Quem envia sem conexão e sem confirmação é o UDP.",
-    "modulo": 15
+    "modulo": 15,
+    "porqueNao": [
+      null,
+      "Isso descreve o UDP: envio sem conexão e sem confirmação.",
+      "Entregar endereços IP é o trabalho do DHCP.",
+      "Traduzir nomes é o trabalho do DNS."
+    ]
   },
   {
     "nivel": 10,
@@ -2013,7 +2247,13 @@
     ],
     "correta": 0,
     "explicacao": "O endereço IP leva o pacote até o dispositivo, e o número de porta leva os dados até o programa certo dentro dele (navegador, e-mail, jogo). Por isso vários programas usam a rede ao mesmo tempo sem se misturar.",
-    "modulo": 15
+    "modulo": 15,
+    "porqueNao": [
+      null,
+      "A porta física do switch é outra coisa; o número de porta é lógico, da camada de transporte.",
+      "Quem leva o pacote até o destino certo entre redes é o endereço IP e o roteamento.",
+      "A porta não tem relação com velocidade; ela identifica a aplicação."
+    ]
   },
   {
     "nivel": 10,
@@ -2032,7 +2272,13 @@
     ],
     "correta": 0,
     "explicacao": "Um soquete é o par endereço IP + porta, como 192.168.1.10:443. Uma conexão fica definida pelos dois soquetes: o do cliente e o do servidor.",
-    "modulo": 15
+    "modulo": 15,
+    "porqueNao": [
+      null,
+      "O conector físico é o RJ-45 ou o jack da placa, não um soquete de rede.",
+      "O soquete usa IP e porta; o MAC é da camada de enlace e não faz parte dele.",
+      "O pedaço de dados do TCP é o segmento; o soquete é o par IP + porta."
+    ]
   },
   {
     "nivel": 10,
@@ -2051,7 +2297,13 @@
     ],
     "correta": 0,
     "explicacao": "Cada segmento tem um número de sequência. O destino confirma o que recebeu com ACK, e o que não é confirmado a tempo é retransmitido. Também reordena os segmentos se chegarem fora de ordem.",
-    "modulo": 15
+    "modulo": 15,
+    "porqueNao": [
+      null,
+      "O TCP não manda tudo três vezes: reenvia só o que não foi confirmado.",
+      "Os roteadores não guardam cópias: a confiabilidade fica nas pontas, com o TCP.",
+      "Quadros podem se perder sim; é por isso que o TCP confirma e retransmite."
+    ]
   },
   {
     "nivel": 10,
@@ -2070,7 +2322,13 @@
     ],
     "correta": 0,
     "explicacao": "As portas de 0 a 1023 são as conhecidas (HTTP 80, HTTPS 443, SSH 22…). De 1024 a 49151 ficam as registradas, e de 49152 a 65535 as dinâmicas, que os clientes usam como porta de origem temporária.",
-    "modulo": 15
+    "modulo": 15,
+    "porqueNao": [
+      null,
+      "As dinâmicas (temporárias, usadas pelo cliente) vão de 49152 a 65535.",
+      "As registradas vão de 1024 a 49151 e não são exclusivas de uma fabricante.",
+      "Não existe uma faixa \"privada bloqueada por padrão\": portas são abertas ou fechadas pela configuração."
+    ]
   },
   {
     "nivel": 11,
@@ -2089,7 +2347,13 @@
     ],
     "correta": 0,
     "explicacao": "As pessoas lembram nomes, e os computadores usam endereços IP. O DNS (Domain Name System) faz a tradução. DHCP entrega endereços, ARP descobre MACs e NAT troca endereços privados por públicos.",
-    "modulo": 16
+    "modulo": 16,
+    "porqueNao": [
+      null,
+      "Entregar endereços automaticamente é o trabalho do DHCP.",
+      "Descobrir o MAC a partir do IP é o trabalho do ARP.",
+      "Trocar endereços privados por públicos é o trabalho do NAT."
+    ]
   },
   {
     "nivel": 11,
@@ -2219,7 +2483,13 @@
     ],
     "correta": 0,
     "explicacao": "O HTTPS é o HTTP protegido por criptografia (TLS), o que impede que alguém no caminho leia ou altere os dados. É o que o cadeado do navegador indica.",
-    "modulo": 16
+    "modulo": 16,
+    "porqueNao": [
+      null,
+      "HTTP e HTTPS funcionam em qualquer meio, com cabo ou sem fio.",
+      "É o contrário: o HTTP não tem criptografia, por isso é o menos seguro.",
+      "Os dois servem para páginas web; e-mail usa outros protocolos (SMTP, IMAP, POP3)."
+    ]
   },
   {
     "nivel": 11,
@@ -2238,7 +2508,13 @@
     ],
     "correta": 0,
     "explicacao": "O cache guarda por um tempo as respostas que já recebeu. Se o mesmo nome for pedido de novo, a resposta sai da memória, sem consultar o servidor DNS outra vez.",
-    "modulo": 0
+    "modulo": 0,
+    "porqueNao": [
+      null,
+      "Guardar cópias de páginas é o cache do navegador; o cache DNS guarda só respostas de nomes.",
+      "Senhas salvas ficam no gerenciador de senhas, não no DNS.",
+      "MACs ficam na tabela ARP (e na tabela do switch), não no cache DNS."
+    ]
   },
   {
     "nivel": 11,
@@ -2257,7 +2533,13 @@
     ],
     "correta": 0,
     "explicacao": "Se o ping para um endereço IP da Internet funciona, o cabo, o IP, a máscara e o gateway estão certos. O que falha é a tradução de nome em endereço, ou seja, o DNS. É um bom exemplo de diagnóstico por camadas.",
-    "modulo": 17
+    "modulo": 17,
+    "porqueNao": [
+      null,
+      "Se o cabo estivesse solto, nem o ping para 8.8.8.8 funcionaria.",
+      "O gateway está certo: o ping para 8.8.8.8, fora da rede, passou por ele.",
+      "Com máscara errada a ponto de bloquear tudo, o ping para 8.8.8.8 também falharia."
+    ]
   },
   {
     "nivel": 11,
@@ -2276,7 +2558,13 @@
     ],
     "correta": 0,
     "explicacao": "No Telnet, usuário e senha trafegam sem criptografia e qualquer um no caminho pode lê-los. O SSH protege a sessão inteira com criptografia, e por isso é o padrão para acesso remoto.",
-    "modulo": 16
+    "modulo": 16,
+    "porqueNao": [
+      null,
+      "O SSH também pede autenticação; a vantagem dele é a criptografia, não a falta de senha.",
+      "Telnet e SSH funcionam em qualquer meio; a diferença é a criptografia.",
+      "Os dois usam TCP (SSH na porta 22, Telnet na 23)."
+    ]
   },
   {
     "nivel": 12,
@@ -2396,7 +2684,13 @@
     ],
     "correta": 0,
     "explicacao": "Na abordagem de baixo para cima (bottom-up) se parte da camada física. A de cima para baixo (top-down) começa pela aplicação. A divisão e conquista começa por uma camada intermediária, e a substituição troca componentes suspeitos por outros que funcionam.",
-    "modulo": 0
+    "modulo": 0,
+    "porqueNao": [
+      null,
+      "De cima para baixo (top-down) começa pela aplicação, na camada 7.",
+      "Divisão e conquista começa por uma camada do meio, não pela física.",
+      "Substituição troca peças suspeitas; não segue as camadas em ordem."
+    ]
   },
   {
     "nivel": 12,
@@ -2415,7 +2709,13 @@
     ],
     "correta": 0,
     "explicacao": "O endereço 127.0.0.1 é o loopback: o pacote nem sai da placa de rede. Funcionar comprova apenas o TCP/IP do computador. Cabo, switch, gateway e DNS precisam ser testados à parte.",
-    "modulo": 9
+    "modulo": 9,
+    "porqueNao": [
+      null,
+      "O loopback nem sai do computador, então não testa cabo nem switch.",
+      "O pacote para 127.0.0.1 não chega ao gateway; é preciso pingar o gateway à parte.",
+      "Pingar um endereço não usa DNS; o nome precisa de outro teste (nslookup ou ping pelo nome)."
+    ]
   },
   {
     "nivel": 12,
@@ -2434,7 +2734,13 @@
     ],
     "correta": 0,
     "explicacao": "Se o gateway responde, o cabo, a placa, o IP e a máscara do computador estão bons. O pacote morre depois dele: pode faltar a rota padrão no roteador, o NAT pode estar desligado ou o link do provedor pode ter caído. Como o teste usou o IP, o DNS não entra.",
-    "modulo": 17
+    "modulo": 17,
+    "porqueNao": [
+      null,
+      "Se o cabo estivesse desligado, o ping para o gateway também falharia.",
+      "O teste foi por IP, então o DNS não participou.",
+      "A placa funciona: o ping para o gateway passou por ela."
+    ]
   },
   {
     "nivel": 12,
@@ -2453,7 +2759,13 @@
     ],
     "correta": 0,
     "explicacao": "O primeiro passo é identificar o problema: quantos usuários, que serviços, desde quando e o que mudou. Ações apressadas, como reiniciar ou trocar tudo, escondem a causa e podem piorar a situação.",
-    "modulo": 17
+    "modulo": 17,
+    "porqueNao": [
+      null,
+      "Reiniciar antes de entender pode apagar a pista do problema e derrubar quem ainda funcionava.",
+      "Trocar tudo é caro e pode não ter relação com a causa; primeiro descubra o que está acontecendo.",
+      "Mexer em todos os computadores sem saber a causa pode criar problemas novos."
+    ]
   },
   {
     "nivel": 12,
@@ -2472,7 +2784,13 @@
     ],
     "correta": 0,
     "explicacao": "Com o mesmo IP, as respostas ARP se alternam e o tráfego vai ora para um, ora para outro. O resultado é conexão instável, e o sistema costuma avisar do conflito. A solução é dar um endereço diferente a um deles. Há uma missão assim no laboratório.",
-    "modulo": 17
+    "modulo": 17,
+    "porqueNao": [
+      null,
+      "O cabo continua funcionando; o problema é lógico (IP repetido), não físico.",
+      "O switch não olha endereços IP, então não percebe o conflito nem desliga portas por isso.",
+      "Cada placa mantém o próprio MAC; o conflito é de IP e só se resolve trocando o endereço de um deles."
+    ]
   },
   {
     "nivel": 13,
@@ -2534,7 +2852,13 @@
     ],
     "correta": 0,
     "explicacao": "No phishing o golpista se passa por banco, loja ou empresa conhecida, normalmente por e-mail, mensagem ou site falso, para convencer a vítima a entregar senhas ou dados. Desconfie de urgência, de links estranhos e de erros no endereço do remetente.",
-    "modulo": 0
+    "modulo": 0,
+    "porqueNao": [
+      null,
+      "Isso descreve um malware destrutivo, não phishing, que é enganação por mensagem falsa.",
+      "Isso é um ataque de negação de serviço (DoS/DDoS).",
+      "Isso é um problema físico da rede, não um golpe."
+    ]
   },
   {
     "nivel": 13,
@@ -2553,7 +2877,13 @@
     ],
     "correta": 0,
     "explicacao": "O firewall fica entre redes (por exemplo, a rede local e a Internet) e aplica regras: o que corresponde a uma regra de permissão passa, o resto é bloqueado. Traduzir nomes é o DNS, e entregar endereços é o DHCP.",
-    "modulo": 0
+    "modulo": 0,
+    "porqueNao": [
+      null,
+      "Traduzir nomes é o trabalho do DNS.",
+      "Entregar endereços é o trabalho do DHCP.",
+      "Guardar cópias de arquivos é backup, não firewall."
+    ]
   },
   {
     "nivel": 13,
@@ -2598,7 +2928,13 @@
     ],
     "correta": 0,
     "explicacao": "Senhas longas e diferentes em cada conta limitam o estrago de um vazamento, e a verificação em duas etapas exige um segundo fator além da senha. Senhas curtas, repetidas ou com dados pessoais são fáceis de adivinhar.",
-    "modulo": 0
+    "modulo": 0,
+    "porqueNao": [
+      null,
+      "Senha curta é fácil de adivinhar, e repetida faz um vazamento abrir todas as contas.",
+      "Data de nascimento é dado pessoal fácil de descobrir; trocar toda semana não resolve isso.",
+      "Um bilhete no monitor deixa a senha à vista de qualquer pessoa."
+    ]
   },
   {
     "nivel": 13,
@@ -2651,7 +2987,13 @@
     ],
     "correta": 0,
     "explicacao": "A VPN (rede privada virtual) protege os dados em trânsito com criptografia, o que é útil em redes públicas ou para acessar a rede da empresa. Ela não aumenta a velocidade nem substitui um antivírus.",
-    "modulo": 3
+    "modulo": 3,
+    "porqueNao": [
+      null,
+      "A VPN não aumenta a velocidade; em geral até adiciona um pouco de atraso.",
+      "A VPN protege o tráfego com criptografia; não troca o MAC da placa.",
+      "Remover vírus é trabalho do antivírus; a VPN protege os dados em trânsito."
+    ]
   },
   {
     "nivel": 13,
@@ -2670,6 +3012,12 @@
     ],
     "correta": 0,
     "explicacao": "Quando uma falha é descoberta, o fabricante publica a correção, e os atacantes passam a procurar equipamentos que ainda não a aplicaram. Atualizar fecha essa porta.",
-    "modulo": 0
+    "modulo": 0,
+    "porqueNao": [
+      null,
+      "Atualizações corrigem software; não apagam o histórico do usuário.",
+      "Atualizar não dispensa senhas; autenticação continua necessária.",
+      "Atualizar não muda o endereço IP do equipamento."
+    ]
   }
 ]

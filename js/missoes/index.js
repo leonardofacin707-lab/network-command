@@ -11,14 +11,14 @@ const estadoVazio = () => ({ topologia: { dispositivos: [], cabos: [] }, conclui
 export function criarModuloMissoes(cfg) {
   return {
     id: cfg.id,
-    montar(raiz, { missoes: todas, store }, params = []) {
+    montar(raiz, { missoes: todas, store, catalogo }, params = []) {
       const missoes = todas.filter(m => m.modulo === cfg.id);
       const missao = params[0] ? missoes.find(m => m.id === params[0]) : null;
       if (params[0] && !missao) {
         raiz.innerHTML = `<section class="band"><div class="wrap"><div class="painel"><h2>Missão não encontrada</h2><p><a class="btn" href="#/${cfg.id}">Ver todas as missões</a></p></div></div></section>`;
         return null;
       }
-      return missao ? montarMissao(raiz, store, missao, cfg) : montarLista(raiz, store, missoes, cfg);
+      return missao ? montarMissao(raiz, store, missao, cfg, catalogo?.modulos ?? []) : montarLista(raiz, store, missoes, cfg);
     }
   };
 }
@@ -47,7 +47,21 @@ function montarLista(raiz, store, missoes, cfg) {
   return store.ouvir(desenhar);
 }
 
-function montarMissao(raiz, store, missao, cfg) {
+/** O que aconteceu: mostrado depois que a missão é concluída (acertando com ou sem dicas). */
+function htmlLicao(licao, modulos) {
+  if (!licao) return '';
+  const modulo = modulos.find(m => m.id === licao.modulo);
+  return `<section class="licao" aria-labelledby="m-licao-titulo">
+    <h3 id="m-licao-titulo">O que aconteceu nesta missão</h3>
+    <dl>
+      <dt>O problema</dt><dd>${esc(licao.problema)}</dd>
+      <dt>Por que a correção funciona</dt><dd>${esc(licao.solucao)}</dd>
+      <dt>Como diagnosticar da próxima vez</dt><dd>${esc(licao.comando)}</dd>
+      ${modulo ? `<dt>No curso</dt><dd>Módulo ${modulo.id}: ${esc(modulo.nome)}${licao.alem ? `. <span class="motivo">${esc(licao.alem)}</span>` : ''}</dd>` : ''}
+    </dl></section>`;
+}
+
+function montarMissao(raiz, store, missao, cfg, modulos) {
   const atual = () => store.obter().missoes[missao.id] ?? estadoVazio();
   const gravar = mudar => store.alterar(e => ({ ...e, missoes: { ...e.missoes, [missao.id]: mudar(e.missoes[missao.id] ?? estadoVazio()) } }));
   const salva = atual();
@@ -69,6 +83,7 @@ function montarMissao(raiz, store, missao, cfg) {
       </div>
       <p id="m-msg" role="status" class="m-msg"></p>
       <ol id="m-dicas" class="dicas" aria-label="Dicas reveladas"></ol>
+      <div id="m-licao"></div>
     </div>
     <div id="editor"></div>
   </div></section>`;
@@ -83,6 +98,7 @@ function montarMissao(raiz, store, missao, cfg) {
       <span class="sr-only">${o.ok === null ? ' (ainda não verificado)' : o.ok ? ' (cumprido)' : ' (não cumprido)'}</span>
       ${o.ok === false ? `<small class="motivo">— ${esc(o.motivo)}</small>` : ''}</li>`).join('');
     $('#m-situacao').textContent = s.concluida ? `· Concluída (+${s.xp} XP)` : '';
+    $('#m-licao').innerHTML = s.concluida ? htmlLicao(missao.licao, modulos) : '';
     const reveladas = missao.dicas.slice(0, s.dicas);
     $('#m-dicas').innerHTML = reveladas.map(d => `<li>${esc(d)}</li>`).join('');
     const botao = $('#m-dica');

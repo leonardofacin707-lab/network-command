@@ -21,6 +21,7 @@ export default {
       if (sessao.est.pos === q.itens.length) api.finalizar(true, pontosPorErros(sessao.erros));
     } else {
       sessao.erros++;
+      api.tropeco(`"${alvo.dataset.ord}" não vem na posição ${sessao.est.pos + 1}: o lugar dele é o ${q.itens.indexOf(alvo.dataset.ord) + 1}º.`);
       tremer(alvo);
     }
   }

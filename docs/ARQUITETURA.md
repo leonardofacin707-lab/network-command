@@ -8,7 +8,7 @@ css/global.css        tema, tipografia, faixas, painéis, botões
 css/quiz.css          estilos do módulo Conhecimento
 css/hub.css           abas, conquistas, painéis do hub
 css/lab.css           laboratório e missões
-data/                 conteúdo em JSON: questions, levels, categories, skills, missions, empresa, datacenter
+data/                 conteúdo em JSON: questions (com porqueNao nas alternativas erradas), levels, categories, skills, missions, licoes (o que aconteceu em cada missão), empresa, datacenter
 js/main.js            ponto de entrada: carrega dados e estado pelo provedor ativo, aplica as preferências, liga a persistência
 js/app/               router (hash), shell (menu e título), menu (itens e páginas fora do menu), aparencia (preferências no <html>)
 js/core/              ui (utilitários DOM), store (estado), storage (localStorage v4), config (preferências do aparelho, sem DOM), progression (XP/cargo)

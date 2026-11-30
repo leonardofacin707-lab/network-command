@@ -18,7 +18,8 @@ export function criarSessao(ctx, aoTerminar, aoResponder = () => {}) {
   const pararRelogio = () => { if (relogio) clearInterval(relogio); relogio = null; };
 
   const atual = () => run.nivel.desafios[run.i];
-  const api = { finalizar };
+  /** tropeco(texto): o tipo de desafio registra um erro com o motivo, mostrado no retorno junto da explicação. */
+  const api = { finalizar, tropeco: t => { if (run && !run.tropecos.includes(t)) run.tropecos.push(t); } };
 
   function iniciar(nivel) {
     if (!nivel || !nivel.desafios) return;
@@ -43,6 +44,7 @@ export function criarSessao(ctx, aoTerminar, aoResponder = () => {}) {
     run.erros = 0;
     run.fim = false;
     run.est = {};
+    run.tropecos = [];
     app.innerHTML = `
       <section class="band"><div class="jogo">
         <div class="barra">
@@ -76,7 +78,9 @@ export function criarSessao(ctx, aoTerminar, aoResponder = () => {}) {
     if (!run.nivel.limiteSeg) $('.pts').textContent = run.pts + ' pts';
     $('#feedback').innerHTML = `<div class="fb ${acertou ? 'bom' : 'ruim'}">
       <b>${titulo}</b> <span>+${pts} pts</span>
-      <p>${esc(q.explicacao)}</p>
+      ${run.tropecos.length ? `<div class="tropecos"><p><b>${acertou ? 'Onde você tropeçou' : 'Por que não'}</b></p>
+        <ul>${run.tropecos.slice(0, 6).map(t => `<li>${esc(t)}</li>`).join('')}</ul>${run.tropecos.length > 6 ? `<p class="motivo">e mais ${run.tropecos.length - 6}.</p>` : ''}</div>` : ''}
+      <p>${run.tropecos.length ? '<b>Explicação:</b> ' : ''}${esc(q.explicacao)}</p>
       <div class="acoes"><button class="btn" data-acao="proximo">${ultimo ? 'Ver resultado' : 'Continuar'}</button></div>
     </div>`;
     $('[data-acao="proximo"]').focus({ preventScroll: true });

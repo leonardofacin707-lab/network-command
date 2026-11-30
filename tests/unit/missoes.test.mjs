@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { montarMissoes } from '../../js/missoes/catalogo.js';
+import { montarMissoes, validarLicao } from '../../js/missoes/catalogo.js';
 import { verificarMissao, calcularXp, validarMissao, ipDoDispositivo } from '../../js/missoes/verificar.js';
 import { formatarIPv4 } from '../../js/sim/ipv4.js';
 import { removerCabo, conectar, configurarInterface, configurarGateway, adicionarRotaEstatica, removerRotaEstatica, configurarPoolDhcp, adicionarFiltro, removerFiltro, moverFiltro, configurarDnsPc, adicionarRegistroDns, removerRegistroDns, configurarNat, configurarServicos, configurarInterface6, configurarRoteamento6, adicionarRota6, configurarWifiAp, configurarWifiPc, adicionarNetworkOspf, removerNetworkOspf, configurarPoolDhcp6 } from '../../js/sim/topologia.js';
 
 const bruto = JSON.parse(readFileSync(new URL('../../data/missions.json', import.meta.url), 'utf8'));
-const missoes = montarMissoes(bruto);
+const licoes = JSON.parse(readFileSync(new URL('../../data/licoes.json', import.meta.url), 'utf8'));
+const missoes = montarMissoes(bruto, licoes);
 const m = id => missoes.find(x => x.id === id);
 const ok = r => { assert.ok(!r.erro, r.erro); return r.topologia; };
 
@@ -597,4 +598,21 @@ test('AAAA: o nome só tem registro A; o registro AAAA resolve', () => {
   assert.match(verificarMissao(x, x.topologia).objetivos[0].motivo, /não tem registro AAAA/);
   assert.equal(verificarMissao(x, ok(adicionarRegistroDns(x.topologia, 'pc3', { nome: 'portal.empresa.local', ip: '2001:db8:1::60' }))).todosOk, true);
   assert.match(adicionarRegistroDns(x.topologia, 'pc3', { nome: 'portal.empresa.local', ip: '192.168.1.61' }).erro, /Já existe um registro A/);
+});
+
+test('toda missão tem a lição "o que aconteceu", com módulo do curso', () => {
+  assert.deepEqual(Object.keys(licoes).sort(), bruto.map(m => m.id).sort(), 'uma lição por missão, sem sobras');
+  for (const m of missoes) {
+    assert.ok(m.licao, m.id);
+    assert.ok(Number.isInteger(m.licao.modulo), `${m.id}: módulo`);
+    for (const c of ['problema', 'solucao', 'comando']) assert.ok(m.licao[c].length >= 30, `${m.id}: ${c}`);
+  }
+});
+
+test('validarLicao rejeita lixo e campos faltando', () => {
+  assert.equal(validarLicao(null), null);
+  assert.equal(validarLicao({ problema: 'x' }), null);
+  assert.equal(validarLicao({ problema: 'a', solucao: 'b', comando: 'x'.repeat(301) }), null);
+  assert.deepEqual(validarLicao({ problema: 'a', solucao: 'b', comando: 'c', modulo: 99, alem: 5 }), { problema: 'a', solucao: 'b', comando: 'c', modulo: null });
+  assert.equal(montarMissoes(bruto, { [bruto[0].id]: 'lixo' })[0].licao, undefined, 'lição inválida não derruba a missão');
 });
