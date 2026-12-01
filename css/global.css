@@ -88,3 +88,11 @@ html[data-movimento=reduzir] *{animation:none!important;transition:none!importan
 .engrenagem:focus-visible{outline:3px solid var(--sinal);outline-offset:2px}
 .topo .hud{margin-left:auto}
 @media(max-width:480px){.topo .titulo{flex:1;min-width:0}.engrenagem{order:2}.topo .hud{order:3;margin-left:0}}
+/* jogador atual no cabeçalho */
+.jogador-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border:1px solid var(--linha);border-radius:999px;background:var(--painel);color:var(--ink);text-decoration:none;max-width:220px;flex:none}
+.jogador-chip .nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.jogador-chip:hover{border-color:var(--ciano)}
+.jogador-chip:focus-visible{outline:3px solid var(--sinal);outline-offset:2px}
+.jogador-chip.convidado{border-style:dashed}
+.avatar{width:32px;height:32px;flex:none;padding:5px;border-radius:50%;background:var(--mapa2);fill:none;stroke:var(--destaque);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:480px){.jogador-chip{order:2;max-width:140px}.jogador-chip .selo{display:none}}

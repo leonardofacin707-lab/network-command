@@ -1,15 +1,16 @@
-// Onde o progresso fica guardado. Hoje existe só o provedor "local" (este navegador, sem login).
-// Login com conta AINDA NÃO EXISTE no jogo: este arquivo só define o formato que um provedor futuro terá de seguir
-// (ver docs/ARQUITETURA.md, seção "Conta e login"). Nenhum provedor guarda senha: o login, quando existir,
-// deve ser feito por um serviço próprio para isso (o jogo recebe só um identificador e o progresso).
-import { carregar, salvar, apagar } from '../core/storage.js';
+// Onde o progresso fica guardado. Existem dois provedores, os dois só neste aparelho e sem login:
+//   local      cada jogador do lobby tem a sua chave no armazenamento do navegador
+//   convidado  joga sem salvar nada (o progresso some ao trocar de jogador ou fechar)
+// Login com conta NÃO existe no jogo: este arquivo define o formato que um provedor futuro terá de seguir
+// (ver docs/ARQUITETURA.md, seção "Conta e login"). Nenhum provedor guarda senha.
+import { carregar, salvar, apagar, estadoInicial, CHAVE } from '../core/storage.js';
 
 /**
  * Formato de um provedor:
- *   id          texto curto e único ('local', no futuro ex.: 'conta')
- *   nome        nome mostrado ao jogador
- *   descricao   uma frase sobre onde o progresso fica
- *   disponivel  true só quando o provedor funciona de verdade nesta versão
+ *   id            texto curto e único
+ *   nome          nome mostrado ao jogador
+ *   descricao     uma frase sobre onde o progresso fica
+ *   disponivel    true só quando o provedor funciona de verdade nesta versão
  *   precisaLogin  se exige entrar com uma conta
  *   carregar(ref) -> estado        lê e valida (sempre por normalizar)
  *   salvar(estado) -> boolean      grava; false se não foi possível
@@ -17,19 +18,31 @@ import { carregar, salvar, apagar } from '../core/storage.js';
  */
 export const CAMPOS_PROVEDOR = ['id', 'nome', 'descricao', 'disponivel', 'precisaLogin', 'carregar', 'salvar', 'apagar'];
 
-export const provedorLocal = Object.freeze({
+/** Provedor local de um jogador (chave = onde o progresso dele fica). */
+export const provedorLocal = (chave = CHAVE, armazenamento = globalThis.localStorage) => Object.freeze({
   id: 'local',
   nome: 'Neste aparelho',
   descricao: 'O progresso fica salvo só neste navegador. Para levar a outro aparelho, use a sincronização por código.',
   disponivel: true,
   precisaLogin: false,
-  carregar: ref => carregar(ref),
-  salvar: estado => salvar(estado),
-  apagar: () => apagar()
+  carregar: ref => carregar(ref, armazenamento, chave),
+  salvar: estado => salvar(estado, armazenamento, chave),
+  apagar: () => apagar(armazenamento, chave)
 });
 
-/** Provedores que existem nesta versão (só os disponíveis entram aqui: nada de opção que não funciona). */
-export const PROVEDORES = [provedorLocal];
+export const provedorConvidado = Object.freeze({
+  id: 'convidado',
+  nome: 'Convidado',
+  descricao: 'Joga sem salvar: o progresso some ao trocar de jogador ou fechar o jogo.',
+  disponivel: true,
+  precisaLogin: false,
+  carregar: () => estadoInicial(),
+  salvar: () => true,
+  apagar: () => true
+});
+
+/** Provedores que existem nesta versão (só os que funcionam entram aqui: nada de opção que não faz nada). */
+export const PROVEDORES = [provedorLocal(), provedorConvidado];
 
 /** Confere se um objeto segue o formato de provedor (usado nos testes e por quem for adicionar um novo). */
 export function provedorValido(p) {
@@ -39,6 +52,3 @@ export function provedorValido(p) {
   if (typeof p.disponivel !== 'boolean' || typeof p.precisaLogin !== 'boolean') return false;
   return ['carregar', 'salvar', 'apagar'].every(f => typeof p[f] === 'function');
 }
-
-/** O provedor em uso. Enquanto só existir o local, é sempre ele. */
-export const provedorAtivo = () => provedorLocal;

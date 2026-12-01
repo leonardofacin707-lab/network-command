@@ -14,7 +14,7 @@ Projeto de portfólio de Leonardo Facin, baseado nos tópicos do curso *Conceito
 
 | Módulo | O que faz | Estado |
 |---|---|---|
-| Tela inicial e Tutorial | Botão **Jogar** com os modos de jogo; tutorial guiado (cabos, IPs e ping) que se verifica pelo simulador | pronto |
+| Lobby, tela inicial e Tutorial | Lobby **Quem vai jogar?** com vários jogadores no mesmo aparelho (apelido e avatar, sem senha) e modo convidado; botão **Jogar** com os modos de jogo; tutorial guiado (cabos, IPs e ping) que se verifica pelo simulador | pronto |
 | Conhecimento | Quiz em 12 níveis mais 1 bônus (117 desafios marcados pelo módulo do curso), desafio do dia, simulado com tempo por módulo, treino por módulo, revisão espaçada e exercícios sem fim de sub-redes e IPv6; ao errar, explica por que a opção marcada não serve | pronto |
 | Laboratório | Editor visual de rede, IPv4 e IPv6 (SLAAC, DHCPv6, DNS AAAA, descoberta de vizinhos), Wi-Fi (WPA2/WPA3), VLANs, rotas estáticas, OSPF, DHCP, filtro por protocolo e porta, DNS, NAT, serviços TCP, captura de pacotes, animação do pacote, terminal (ping, tnc…) e console estilo Cisco IOS, sobre um motor de simulação próprio | protótipo |
 | Missões e Campus | 51 cenários de defeitos e de ataque e defesa (DHCP falso, gateway falso, DNS falso, Telnet), verificados pelo motor; ao concluir, cada uma explica o defeito, a correção e o comando para diagnosticar | protótipo |

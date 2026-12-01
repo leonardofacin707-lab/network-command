@@ -291,3 +291,12 @@ Atualizado a cada etapa. Convenção: ✅ pronto e testado · 🧪 protótipo (f
 - **Quiz, outros tipos (ligar, classificar, ordenar, número):** cada tropeço é registrado com o motivo (ex.: "X não combina com Y: esse é o par de Z"; "X não vem na posição 2: o lugar dele é o 4º"; as duas tentativas no cálculo) e aparece no retorno em "Onde você tropeçou", junto da explicação.
 - **Missões e Campus (51):** `data/licoes.json` com o problema, por que a correção funciona, como diagnosticar da próxima vez e o módulo do curso. Mostrado ao concluir. Quando o tema vai além do curso básico (VLAN, trunk, OSPF, filtros, DHCP snooping, DAI), a lição avisa que é assunto do CCNA.
 - **Testes:** validação de dados das duas partes, 2 unitários de lição, 1 e2e de tropeço no ligar e asserções novas nos e2e de erro no quiz e de conclusão de missão.
+
+## Lobby de jogadores (local, sem senha)
+
+- A tela inicial virou o lobby: **Quem vai jogar?** com os jogadores deste aparelho (apelido, avatar de rede, nível e XP), **+ Novo jogador**, **Entrar como convidado (sem salvar)** e **Gerenciar jogadores** (remover com confirmação; sempre sobra um). O botão **Jogar** continua abrindo os modos de jogo.
+- Chip do jogador atual no cabeçalho, ao lado da engrenagem: leva de volta ao lobby. No modo convidado aparece "não salva".
+- Armazenamento: a lista fica em `network-command-jogadores`; o jogador principal continua na chave antiga `network-command` (quem já jogava não perde nada) e os outros em `network-command@<id>`. O id é aleatório e não tem relação com o apelido. Até 8 jogadores.
+- Regras puras em `js/conta/jogadores.js` (validação da lista lida do disco, apelido único, criar, entrar, remover, nome acompanhando o Perfil); `js/conta/sessao.js` troca o progresso no store e salva no provedor do jogador atual; provedor `convidado` não grava nada.
+- **Sem senha de propósito:** o lobby organiza quem joga no mesmo aparelho, não protege um jogador do outro (a tela diz isso). Login com conta continua fora desta versão.
+- Testes: `tests/unit/jogadores.test.mjs` (6), 2 unitários de provedor e 2 e2e (criar e trocar jogador sem misturar progresso; convidado sem gravar e remover com confirmação).

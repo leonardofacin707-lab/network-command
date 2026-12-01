@@ -2,7 +2,8 @@
 import { $, avisar } from './core/ui.js';
 import { store } from './core/store.js';
 import { normalizar } from './core/storage.js';
-import { provedorAtivo } from './conta/provedores.js';
+import { criarSessaoDeJogo } from './conta/sessao.js';
+import { montarChipJogador } from './app/jogador-chip.js';
 import { aplicarConfig } from './app/aparencia.js';
 import { carregarCatalogo, criarReferencia } from './quiz/catalog.js';
 import { iniciarHud } from './quiz/hud.js';
@@ -48,8 +49,15 @@ async function iniciar() {
     if (hot?.ready) hot.ready(dados => resolver(dados?.estado ?? null));
     else resolver(hot?.data?.estado ?? null);
   });
-  const provedor = provedorAtivo();
-  const inicial = recebido ? normalizar(recebido, referencia) : provedor.carregar(referencia);
+  // Quem está jogando (lobby de jogadores deste aparelho, sem senha) e onde o progresso dele é salvo.
+  let trocando = false; // troca de jogador: as conquistas do outro jogador não são anunciadas como novas
+  const sessao = criarSessaoDeJogo({ referencia, aoTrocar: estado => {
+    const novo = normalizar(estado, referencia);
+    aplicarConfig(novo.config);
+    trocando = true;
+    try { store.substituir(novo); } finally { trocando = false; }
+  } });
+  const inicial = recebido ? normalizar(recebido, referencia) : sessao.carregarAtual();
   aplicarConfig(inicial.config);
 
   // Conquistas são concedidas por regra, em todo estado novo, e avisadas uma vez.
@@ -57,12 +65,14 @@ async function iniciar() {
   store.substituir(inicial);
   let conhecidas = new Set(Object.keys(store.obter().conquistas));
   store.ouvir(estado => {
-    for (const id of Object.keys(estado.conquistas)) {
+    if (!trocando) for (const id of Object.keys(estado.conquistas)) {
       if (!conhecidas.has(id)) avisar(`Conquista desbloqueada: ${CONQUISTAS.find(c => c.id === id).nome}`);
     }
     conhecidas = new Set(Object.keys(estado.conquistas));
   });
-  store.ouvir(provedor.salvar);
+  // salva sempre no provedor do jogador atual (o convidado não salva)
+  store.ouvir(estado => { sessao.provedor().salvar(estado); sessao.observar(estado); });
+  montarChipJogador(sessao);
   hot?.snapshot?.(() => ({ estado: store.obter() }));
   iniciarHud(store, catalogo);
 
@@ -73,7 +83,7 @@ async function iniciar() {
   };
   criarRoteador({
     raiz: app, rotas, padrao: inicial.config.inicio, // sem página no endereço: tela inicial ou dashboard, conforme Configurações
-    ctx: { catalogo, referencia, store, missoes, empresa, datacenter },
+    ctx: { catalogo, referencia, store, missoes, empresa, datacenter, sessao },
     aoTrocar: id => shell.marcarAtual(id)
   }).iniciar();
 }

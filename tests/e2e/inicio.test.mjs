@@ -151,3 +151,70 @@ test('sincronizar por link: o código sai do endereço e substituir pede confirm
   await origem.contexto.close();
   await destino.contexto.close();
 });
+
+test('lobby: quem já jogava continua com o progresso; criar outro jogador começa do zero e cada um salva o seu', async () => {
+  const agora = new Date().toISOString();
+  const { pagina, erros, contexto } = await abrir('', { antes: `if (!localStorage.getItem('network-command-jogadores')) localStorage.setItem('network-command', JSON.stringify({ versao: 4, perfil: { nome: 'Leo', criadoEm: '${agora}' }, quiz: { melhor: { 1: { pts: 300, estrelas: 1 } }, historico: [] } }))` });
+  const chip = pagina.locator('#jogador-chip');
+  assert.match(await chip.innerText(), /Leo/);
+  assert.match(await pagina.locator('.jogador[aria-pressed=true]').innerText(), /Leo[\s\S]*Nível 2 · 300 XP/);
+  // novo jogador: apelido repetido é recusado
+  await pagina.getByRole('button', { name: '+ Novo jogador' }).click();
+  assert.equal(await pagina.evaluate(() => document.activeElement.id), 'apelido');
+  await pagina.fill('#apelido', 'leo');
+  await pagina.getByRole('button', { name: 'Criar e entrar' }).click();
+  assert.match(await pagina.locator('#erro-jogador').innerText(), /Já existe/);
+  await pagina.fill('#apelido', 'Ana');
+  await pagina.locator('.avatar-op', { hasText: 'Satélite' }).click();
+  await pagina.getByRole('button', { name: 'Criar e entrar' }).click();
+  await pagina.locator('#lobby-msg', { hasText: 'Jogando como Ana' }).waitFor();
+  assert.match(await chip.innerText(), /Ana/);
+  const salvo = await pagina.evaluate(() => ({ indice: JSON.parse(localStorage.getItem('network-command-jogadores')), leo: JSON.parse(localStorage.getItem('network-command')) }));
+  const ana = salvo.indice.lista.find(j => j.nome === 'Ana');
+  assert.equal(ana.avatar, 'satelite');
+  assert.equal(salvo.indice.ativo, ana.id);
+  assert.equal(salvo.leo.quiz.melhor[1].pts, 300, 'o progresso do Leo continua intacto');
+  const progressoAna = await pagina.evaluate(id => JSON.parse(localStorage.getItem('network-command@' + id)), ana.id);
+  assert.equal(progressoAna.perfil.nome, 'Ana');
+  assert.deepEqual(progressoAna.quiz.melhor, {});
+  // trocar de volta pelo cartão; recarregar mantém o jogador escolhido
+  await pagina.locator('.jogador', { hasText: 'Leo' }).click();
+  await pagina.locator('#lobby-msg', { hasText: 'Jogando como Leo' }).waitFor();
+  await pagina.reload();
+  await pagina.locator('.jogador[aria-pressed=true]', { hasText: 'Leo' }).waitFor();
+  assert.deepEqual(erros, []);
+  await contexto.close();
+});
+
+test('lobby: convidado joga sem salvar e remover jogador pede confirmação', async () => {
+  const { pagina, erros, contexto } = await abrir();
+  await pagina.getByRole('button', { name: 'Entrar como convidado (sem salvar)' }).click();
+  assert.match(await pagina.locator('#jogador-chip').innerText(), /Convidado/);
+  assert.match(await pagina.locator('.aviso-convidado').innerText(), /nada do que fizer agora será salvo/);
+  const antes = await pagina.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+  // jogar uma pergunta do quiz como convidado
+  await pagina.goto(servidor.url + '/index.html#/perfil');
+  await pagina.fill('#campo-nome', 'Visitante');
+  await pagina.locator('#form-nome button[type=submit]').click();
+  assert.equal(await pagina.evaluate(() => JSON.stringify(Object.entries(localStorage).sort())), antes, 'nada foi gravado');
+  // voltar ao lobby pelo chip e entrar num jogador de verdade
+  await pagina.locator('#jogador-chip').click();
+  await pagina.getByRole('button', { name: '+ Novo jogador' }).click();
+  await pagina.fill('#apelido', 'Bia');
+  await pagina.getByRole('button', { name: 'Criar e entrar' }).click();
+  await pagina.locator('#lobby-msg', { hasText: 'Jogando como Bia' }).waitFor();
+  assert.equal(await pagina.locator('.aviso-convidado').count(), 0);
+  // remover o outro jogador
+  await pagina.getByRole('button', { name: 'Gerenciar jogadores' }).click();
+  await pagina.locator('#gerenciar li', { hasText: 'Jogador 1' }).getByRole('button', { name: 'Remover' }).click();
+  await pagina.getByRole('button', { name: 'Cancelar' }).click();
+  assert.equal(await pagina.locator('.jogador', { hasText: 'Jogador 1' }).count(), 1);
+  await pagina.locator('#gerenciar li', { hasText: 'Jogador 1' }).getByRole('button', { name: 'Remover' }).click();
+  await pagina.getByRole('button', { name: 'Apagar', exact: true }).click();
+  await pagina.locator('#lobby-msg', { hasText: 'foi removido' }).waitFor();
+  assert.equal(await pagina.locator('.jogador[data-jogador]').count(), 1);
+  assert.ok(await pagina.locator('#gerenciar [data-remover]').isDisabled(), 'o último jogador não pode ser removido');
+  assert.equal(await pagina.evaluate(() => localStorage.getItem('network-command')), null, 'o progresso do jogador removido foi apagado');
+  assert.deepEqual(erros, []);
+  await contexto.close();
+});

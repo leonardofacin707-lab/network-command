@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { limparConfig, configPadrao } from '../../js/core/config.js';
-import { PROVEDORES, provedorValido, provedorAtivo, CAMPOS_PROVEDOR } from '../../js/conta/provedores.js';
+import { PROVEDORES, provedorValido, provedorLocal, provedorConvidado, CAMPOS_PROVEDOR } from '../../js/conta/provedores.js';
 import { codificarEstado, decodificarCodigo, extrairCodigo, mesclarEstados, resumoProgresso, PREFIXO_COMPACTO, PREFIXO_SIMPLES, MAX_JSON } from '../../js/conta/sincronizar.js';
 import { normalizar, estadoInicial, limparTutorial } from '../../js/core/storage.js';
 
@@ -24,12 +24,24 @@ test('estado: config e tutorial passam pela validação', () => {
   assert.equal(limparTutorial({ concluido: true, em: em(1) }).concluido, true);
 });
 
-test('provedores: só o local existe, segue o formato e não pede login', () => {
-  assert.equal(PROVEDORES.length, 1);
-  for (const p of PROVEDORES) { assert.ok(provedorValido(p), p.id); assert.ok(p.disponivel); for (const c of CAMPOS_PROVEDOR) assert.ok(c in p, c); }
-  assert.equal(provedorAtivo().id, 'local');
-  assert.equal(provedorAtivo().precisaLogin, false);
+test('provedores: local e convidado seguem o formato, nenhum pede login', () => {
+  assert.deepEqual(PROVEDORES.map(p => p.id), ['local', 'convidado']);
+  for (const p of PROVEDORES) { assert.ok(provedorValido(p), p.id); assert.ok(p.disponivel); assert.equal(p.precisaLogin, false); for (const c of CAMPOS_PROVEDOR) assert.ok(c in p, c); }
   assert.equal(provedorValido({ id: 'Conta!', nome: 'x', descricao: 'y', disponivel: true, precisaLogin: true }), false);
+});
+
+test('provedor local grava na chave do jogador; convidado não grava nada', () => {
+  const mapa = new Map();
+  const mem = { getItem: k => mapa.get(k) ?? null, setItem: (k, v) => mapa.set(k, v), removeItem: k => mapa.delete(k) };
+  const p = provedorLocal('network-command@jteste123', mem);
+  const e = { ...estadoInicial(), perfil: { nome: 'Bia', criadoEm: em(0) } };
+  assert.ok(p.salvar(e));
+  assert.deepEqual([...mapa.keys()], ['network-command@jteste123']);
+  assert.equal(p.carregar(ref).perfil.nome, 'Bia');
+  assert.ok(provedorConvidado.salvar(e));
+  assert.equal(mapa.size, 1, 'convidado não salva');
+  p.apagar();
+  assert.equal(mapa.size, 0);
 });
 
 for (const comprimir of [true, false]) {

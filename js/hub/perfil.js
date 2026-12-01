@@ -16,7 +16,7 @@ export function validarNome(texto) {
 
 export default {
   id: 'perfil',
-  montar(raiz, { catalogo, referencia, store }) {
+  montar(raiz, { catalogo, referencia, store, sessao }) {
     const controle = new AbortController();
     const { signal } = controle;
     let pendente = null; // estado lido de um arquivo, aguardando confirmação
@@ -93,12 +93,12 @@ export default {
       } else if (id === 'cancelar-import') {
         pendente = null; desenhar();
       } else if (id === 'zerar') {
-        raiz.querySelector('#zerar-area').innerHTML = `<p class="ruim-txt">Tem certeza? Isso apaga todo o progresso deste navegador.</p>
+        raiz.querySelector('#zerar-area').innerHTML = `<p class="ruim-txt">Tem certeza? Isso apaga todo o progresso ${sessao?.ehConvidado() ? 'desta sessão de convidado' : `de ${esc(sessao?.atual()?.nome ?? 'este jogador')} neste aparelho`}.</p>
           <button class="btn btn-perigo" id="zerar-sim">Sim, apagar tudo</button><button class="btn-sec" id="zerar-nao">Cancelar</button>`;
       } else if (id === 'zerar-nao') {
         desenhar();
       } else if (id === 'zerar-sim') {
-        apagar();
+        if (sessao) sessao.provedor().apagar(); else apagar();
         store.substituir(estadoInicial());
         desenhar('Progresso zerado.');
       }

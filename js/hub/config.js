@@ -2,7 +2,6 @@
 import { esc } from '../core/ui.js';
 import { limparConfig } from '../core/config.js';
 import { aplicarConfig } from '../app/aparencia.js';
-import { PROVEDORES, provedorAtivo } from '../conta/provedores.js';
 
 const radio = (grupo, valor, atual, rotulo, ajuda) => `<label class="opcao">
   <input type="radio" name="${grupo}" value="${valor}" ${atual === valor ? 'checked' : ''}>
@@ -10,9 +9,10 @@ const radio = (grupo, valor, atual, rotulo, ajuda) => `<label class="opcao">
 
 export default {
   id: 'config',
-  montar(raiz, { store }) {
+  montar(raiz, { store, sessao }) {
     const cfg = store.obter().config;
-    const ativo = provedorAtivo();
+    const atual = sessao.atual();
+    const ativo = sessao.provedor();
     raiz.innerHTML = `<section class="band"><div class="wrap">
       <h2 class="titulo-pagina">Configurações</h2>
       <p class="sub">Estas preferências valem só para este aparelho e são salvas na hora.</p>
@@ -32,10 +32,10 @@ export default {
       <div class="grade">
         <article class="painel">
           <h3>Conta</h3>
-          <p>Em uso: <b>${esc(ativo.nome)}</b>. ${esc(ativo.descricao)}</p>
-          <p class="motivo">Entrar com conta (login) ainda não existe nesta versão. O jogo já está organizado para receber essa opção no futuro;
+          <p>Jogando como <b>${esc(atual.nome)}</b> (${esc(ativo.nome.toLowerCase())}). ${esc(ativo.descricao)}</p>
+          <div class="acoes"><a class="btn-sec" href="#/inicio">Trocar ou criar jogador</a></div>
+          <p class="motivo">Os jogadores do lobby não têm senha e ficam só neste aparelho. Entrar com conta (login) ainda não existe nesta versão. O jogo já está organizado para receber essa opção no futuro;
             quando ela existir, vai aparecer aqui. Nenhuma senha é pedida nem guardada pelo jogo.</p>
-          <p class="meta">Formas de salvar disponíveis: ${PROVEDORES.map(p => esc(p.nome)).join(', ')}.</p>
         </article>
         <article class="painel">
           <h3>Progresso em outro aparelho</h3>

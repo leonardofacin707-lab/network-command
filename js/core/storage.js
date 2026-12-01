@@ -161,20 +161,28 @@ function lerJson(armazenamento, chave) {
   try { return JSON.parse(armazenamento.getItem(chave)); } catch { return null; }
 }
 
-/** Carrega o estado. Se só existir o formato v1, migra sem apagar o original. */
-export function carregar(ref, armazenamento = globalThis.localStorage) {
+/** Carrega o estado de uma chave (padrão: o jogador principal). Só a chave principal migra o formato v1, sem apagar o original. */
+export function carregar(ref, armazenamento = globalThis.localStorage, chave = CHAVE) {
   if (!armazenamento) return estadoInicial();
-  const atual = lerJson(armazenamento, CHAVE);
+  const atual = lerJson(armazenamento, chave);
   if (atual) return normalizar(atual, ref);
-  return normalizar(lerJson(armazenamento, CHAVE_V1), ref);
+  return chave === CHAVE ? normalizar(lerJson(armazenamento, CHAVE_V1), ref) : estadoInicial();
 }
 
 /** Salva o estado. Devolve false se o navegador não permitir (o jogo segue funcionando sem salvar). */
-export function salvar(estado, armazenamento = globalThis.localStorage) {
-  try { armazenamento.setItem(CHAVE, JSON.stringify(estado)); return true; } catch { return false; }
+export function salvar(estado, armazenamento = globalThis.localStorage, chave = CHAVE) {
+  try { armazenamento.setItem(chave, JSON.stringify(estado)); return true; } catch { return false; }
 }
 
-/** Apaga o progresso salvo (as duas chaves). */
-export function apagar(armazenamento = globalThis.localStorage) {
-  try { armazenamento.removeItem(CHAVE); armazenamento.removeItem(CHAVE_V1); return true; } catch { return false; }
+/** Apaga o progresso salvo de uma chave (a principal também leva o formato v1). */
+export function apagar(armazenamento = globalThis.localStorage, chave = CHAVE) {
+  try { armazenamento.removeItem(chave); if (chave === CHAVE) armazenamento.removeItem(CHAVE_V1); return true; } catch { return false; }
 }
+
+/** Há progresso salvo nesta chave? (o lobby usa para não criar o jogador principal à toa) */
+export function temSalvo(armazenamento = globalThis.localStorage, chave = CHAVE) {
+  try { return armazenamento.getItem(chave) !== null || (chave === CHAVE && armazenamento.getItem(CHAVE_V1) !== null); } catch { return false; }
+}
+
+/** Lê o estado bruto (sem validar) de uma chave; quem chama passa por normalizar. */
+export const lerBruto = (armazenamento = globalThis.localStorage, chave = CHAVE) => { try { return lerJson(armazenamento, chave); } catch { return null; } };
